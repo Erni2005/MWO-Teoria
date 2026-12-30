@@ -1,0 +1,2797 @@
+<!DOCTYPE html>
+<html lang="pl" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Scrum Quiz" />
+  <meta name="theme-color" content="#0b1120" />
+  <title>Metodyki Wytwarzania Oprogramowania — Agile i Scrum (W1–W6, Starfish)</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b1120'/%3E%3Cpath d='M32 10c12.15 0 22 9.85 22 22s-9.85 22-22 22a21.9 21.9 0 0 1-14-5.05l4.6-5.3A15 15 0 1 0 32 17v6L20 14.5 32 6v4z' fill='%2338bdf8'/%3E%3Ctext x='32' y='38' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='800' font-size='16' fill='%23f8fafc'%3ESQ%3C/text%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%230b1120'/%3E%3Ccircle cx='90' cy='90' r='56' fill='none' stroke='%2338bdf8' stroke-width='14' stroke-dasharray='260 95' stroke-linecap='round'/%3E%3Ctext x='90' y='103' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='800' font-size='44' fill='%23f8fafc'%3ESQ%3C/text%3E%3C/svg%3E" />
+  <style>
+    /* =========================================================================
+       RESET & ZMIENNE MOTYWÓW (domyślnie ciemny slate/grafit)
+       ========================================================================= */
+* { box-sizing: border-box; }
+
+    :root {
+      --bg: #0b1120;
+      --bg-elev: #0f172a;
+      --card: #111827;
+      --card-2: #1e293b;
+      --border: #334155;
+      --border-soft: rgba(148, 163, 184, 0.22);
+      --text: #f1f5f9;
+      --text-soft: #cbd5e1;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #6366f1;
+      --accent-bg: rgba(56, 189, 248, 0.14);
+      --ok: #22c55e;
+      --ok-bg: rgba(34, 197, 94, 0.14);
+      --err: #ef4444;
+      --err-bg: rgba(239, 68, 68, 0.14);
+      --warn: #f59e0b;
+      --warn-bg: rgba(245, 158, 11, 0.15);
+      --sf: #a855f7;
+      --sf-bg: rgba(168, 85, 247, 0.15);
+      --shadow: 0 12px 30px rgba(2, 6, 23, 0.45);
+      --radius: 16px;
+      --radius-sm: 11px;
+      --font: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --safe-t: env(safe-area-inset-top, 0px);
+      --safe-b: env(safe-area-inset-bottom, 0px);
+      --safe-l: env(safe-area-inset-left, 0px);
+      --safe-r: env(safe-area-inset-right, 0px);
+    }
+
+    html[data-theme="light"] {
+      --bg: #f1f5f9;
+      --bg-elev: #e2e8f0;
+      --card: #ffffff;
+      --card-2: #f8fafc;
+      --border: #cbd5e1;
+      --border-soft: rgba(15, 23, 42, 0.12);
+      --text: #0f172a;
+      --text-soft: #334155;
+      --muted: #64748b;
+      --accent: #0284c7;
+      --accent-2: #4f46e5;
+      --accent-bg: rgba(2, 132, 199, 0.1);
+      --ok: #16a34a;
+      --ok-bg: rgba(22, 163, 74, 0.1);
+      --err: #dc2626;
+      --err-bg: rgba(220, 38, 38, 0.1);
+      --warn: #d97706;
+      --warn-bg: rgba(217, 119, 6, 0.12);
+      --sf: #9333ea;
+      --sf-bg: rgba(147, 51, 234, 0.1);
+      --shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    a { color: var(--accent); }
+
+    /* =========================================================================
+       NAGŁÓWEK I NAWIGACJA GŁÓWNA
+       ========================================================================= */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(11, 17, 32, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-soft);
+      padding-top: var(--safe-t);
+    }
+    html[data-theme="light"] .app-header {
+      background: rgba(241, 245, 249, 0.9);
+    }
+
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 12px calc(16px + var(--safe-r)) 10px calc(16px + var(--safe-l));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: grid;
+      place-items: center;
+      font-family: var(--mono);
+      font-weight: 800;
+      font-size: 0.92rem;
+      color: #ffffff;
+      flex-shrink: 0;
+      box-shadow: 0 4px 14px rgba(56, 189, 248, 0.25);
+    }
+    .brand-text h1 {
+      margin: 0;
+      font-size: 1.02rem;
+      line-height: 1.2;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+    .brand-text p {
+      margin: 2px 0 0;
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tabs-bar {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 calc(16px + var(--safe-r)) 10px calc(16px + var(--safe-l));
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .tabs-bar::-webkit-scrollbar { display: none; }
+
+    .tab-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.16s ease;
+    }
+    .tab-btn:hover {
+      color: var(--text);
+      background: var(--card-2);
+    }
+    .tab-btn.active {
+      color: var(--text);
+      background: var(--card-2);
+      border-color: var(--border);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+    }
+
+    /* =========================================================================
+       KONTENER I KOMPONENTY WSPÓLNE
+       ========================================================================= */
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 18px calc(16px + var(--safe-r)) calc(44px + var(--safe-b)) calc(16px + var(--safe-l));
+    }
+
+    .tab-panel { display: none; animation: fadeIn 0.2s ease; }
+    .tab-panel.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+    .card-soft {
+      background: var(--card-2);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, rgba(56,189,248,0.14), rgba(99,102,241,0.14) 55%, rgba(168,85,247,0.1));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .hero h2 {
+      margin: 0 0 6px;
+      font-size: 1.38rem;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+    .hero p {
+      margin: 0;
+      color: var(--text-soft);
+      font-size: 0.92rem;
+      max-width: 720px;
+    }
+    .hero-stats {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .hero-pill {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 14px;
+      text-align: center;
+      min-width: 92px;
+    }
+    .hero-pill .val {
+      font-family: var(--mono);
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--accent);
+      display: block;
+    }
+    .hero-pill .lbl {
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .section-title {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-weight: 700;
+      color: var(--muted);
+      margin: 0 0 10px;
+    }
+
+    .mt-1 { margin-top: 8px; }
+    .mt-2 { margin-top: 14px; }
+    .mt-3 { margin-top: 20px; }
+    .mt-4 { margin-top: 26px; }
+    .muted { color: var(--muted); }
+    .mono { font-family: var(--mono); }
+
+    /* Przyciski */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+    .btn:active:not(:disabled) { transform: translateY(0); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-sm { padding: 6px 11px; font-size: 0.8rem; border-radius: 9px; }
+    .btn-lg { padding: 12px 22px; font-size: 0.96rem; border-radius: 12px; font-weight: 700; }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-2), #4f46e5);
+      border-color: transparent;
+      color: #ffffff;
+    }
+    .btn-primary:hover:not(:disabled) { filter: brightness(1.08); }
+    .btn-cyan {
+      background: var(--accent-bg);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .btn-ok {
+      background: var(--ok-bg);
+      border-color: var(--ok);
+      color: var(--ok);
+    }
+    .btn-warn {
+      background: var(--warn-bg);
+      border-color: var(--warn);
+      color: var(--warn);
+    }
+    .btn-danger {
+      background: var(--err-bg);
+      border-color: var(--err);
+      color: var(--err);
+    }
+
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Badge'e */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text-soft);
+      white-space: nowrap;
+    }
+    .b-W1 { border-color: #ec4899; color: #f472b6; background: rgba(236,72,153,0.12); }
+    .b-W2 { border-color: #14b8a6; color: #2dd4bf; background: rgba(20,184,166,0.12); }
+    .b-W3 { border-color: #818cf8; color: #818cf8; background: rgba(129,140,248,0.12); }
+    .b-W4 { border-color: #38bdf8; color: #38bdf8; background: rgba(56,189,248,0.12); }
+    .b-SF { border-color: #a855f7; color: #c084fc; background: rgba(168,85,247,0.12); }
+    .b-W5 { border-color: #22c55e; color: #4ade80; background: rgba(34,197,94,0.12); }
+    .b-W6 { border-color: #f59e0b; color: #fbbf24; background: rgba(245,158,11,0.12); }
+    .badge-ok { border-color: var(--ok); color: var(--ok); background: var(--ok-bg); }
+    .badge-err { border-color: var(--err); color: var(--err); background: var(--err-bg); }
+    .badge-warn { border-color: var(--warn); color: var(--warn); background: var(--warn-bg); }
+
+    /* =========================================================================
+       GRIDY KONFIGURACJI
+       ========================================================================= */
+    .lec-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+      gap: 10px;
+    }
+    .lec-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .lec-item:hover { border-color: var(--accent); }
+    .lec-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--accent);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .lec-item-title { font-weight: 700; font-size: 0.9rem; line-height: 1.25; }
+    .lec-item-meta { font-size: 0.76rem; color: var(--muted); margin-top: 3px; }
+
+    .config-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+    }
+    .field label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-soft);
+      margin-bottom: 6px;
+    }
+    .input, select.input, textarea.input {
+      width: 100%;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.9rem;
+      color: var(--text);
+      outline: none;
+    }
+    .input:focus { border-color: var(--accent); }
+
+    .mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .mode-opt {
+      padding: 11px 12px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s ease;
+    }
+    .mode-opt.active {
+      border-color: var(--accent);
+      background: var(--accent-bg);
+    }
+    .mode-opt strong { display: block; font-size: 0.9rem; }
+    .mode-opt span { font-size: 0.75rem; color: var(--muted); }
+
+    .toggle-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .toggle-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.86rem;
+      color: var(--text-soft);
+      cursor: pointer;
+    }
+    .toggle-item input {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--accent);
+    }
+
+    .resume-card {
+      border-color: var(--warn);
+      background: var(--warn-bg);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* =========================================================================
+       QUIZ / EGZAMIN
+       ========================================================================= */
+    .quiz-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .timer-pill {
+      font-family: var(--mono);
+      font-weight: 800;
+      font-size: 0.95rem;
+      padding: 6px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+    }
+    .timer-pill.low {
+      border-color: var(--err);
+      background: var(--err-bg);
+      color: var(--err);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--card-2);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 16px;
+      border: 1px solid var(--border-soft);
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      transition: width 0.25s ease;
+    }
+
+    .quiz-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 280px;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .question-text {
+      font-size: 1.12rem;
+      font-weight: 700;
+      line-height: 1.42;
+      margin: 12px 0 16px;
+    }
+
+    .options-list {
+      display: grid;
+      gap: 10px;
+    }
+    .option-btn {
+      width: 100%;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      text-align: left;
+      padding: 13px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      cursor: pointer;
+      font-size: 0.94rem;
+      line-height: 1.38;
+      transition: all 0.14s ease;
+    }
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      background: var(--accent-bg);
+    }
+    .option-btn.selected {
+      border-color: var(--accent);
+      background: var(--accent-bg);
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+    .option-btn.correct {
+      border-color: var(--ok);
+      background: var(--ok-bg);
+      box-shadow: 0 0 0 1px var(--ok);
+    }
+    .option-btn.wrong {
+      border-color: var(--err);
+      background: var(--err-bg);
+      box-shadow: 0 0 0 1px var(--err);
+    }
+    .opt-key {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      font-family: var(--mono);
+      font-weight: 800;
+      font-size: 0.84rem;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .option-btn.selected .opt-key {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .option-btn.correct .opt-key {
+      border-color: var(--ok);
+      background: var(--ok);
+      color: #052e16;
+    }
+    .option-btn.wrong .opt-key {
+      border-color: var(--err);
+      background: var(--err);
+      color: #ffffff;
+    }
+
+    .explain-box {
+      margin-top: 16px;
+      padding: 13px 15px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      font-size: 0.9rem;
+    }
+    .explain-box.ok { border-color: var(--ok); background: var(--ok-bg); }
+    .explain-box.err { border-color: var(--err); background: var(--err-bg); }
+
+    .quiz-nav-desktop {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 18px;
+      flex-wrap: wrap;
+    }
+
+    .qgrid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(38px, 1fr));
+      gap: 6px;
+      max-height: 410px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+    .qgrid-btn {
+      height: 36px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      position: relative;
+    }
+    .qgrid-btn.answered {
+      color: var(--text);
+      border-color: var(--accent);
+      background: var(--accent-bg);
+    }
+    .qgrid-btn.current {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+      color: var(--text);
+    }
+    .qgrid-btn.correct {
+      border-color: var(--ok);
+      background: var(--ok-bg);
+      color: var(--ok);
+    }
+    .qgrid-btn.wrong {
+      border-color: var(--err);
+      background: var(--err-bg);
+      color: var(--err);
+    }
+    .qgrid-btn.flagged::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      right: 3px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--warn);
+    }
+
+    .kbd-hint {
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-top: 12px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    kbd {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      padding: 2px 6px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text-soft);
+    }
+
+    /* =========================================================================
+       PODSUMOWANIE & STATYSTYKI
+       ========================================================================= */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+    }
+    .kpi-card {
+      background: var(--card-2);
+      border: 1px solid var(--border-soft);
+      border-radius: 13px;
+      padding: 14px;
+    }
+    .kpi-val {
+      font-family: var(--mono);
+      font-size: 1.55rem;
+      font-weight: 800;
+      line-height: 1.15;
+    }
+    .kpi-lbl {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .bar-row {
+      margin-bottom: 10px;
+    }
+    .bar-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.84rem;
+      margin-bottom: 4px;
+    }
+    .bar-track {
+      height: 10px;
+      border-radius: 999px;
+      background: var(--bg-elev);
+      overflow: hidden;
+      border: 1px solid var(--border-soft);
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .review-item {
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--border);
+      border-radius: 12px;
+      padding: 13px;
+      background: var(--card-2);
+      margin-bottom: 10px;
+    }
+    .review-item.ok { border-left-color: var(--ok); }
+    .review-item.err { border-left-color: var(--err); }
+    .review-item.unanswered { border-left-color: var(--warn); }
+
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+    }
+    th, td {
+      padding: 10px 8px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-soft);
+      white-space: nowrap;
+    }
+    th {
+      color: var(--muted);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    /* =========================================================================
+       ŚCIĄGAWKA & NARZĘDZIA
+       ========================================================================= */
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 14px;
+    }
+    .starfish-layout {
+      display: grid;
+      grid-template-columns: minmax(260px, 380px) minmax(0, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+    .starfish-notes {
+      display: grid;
+      gap: 8px;
+      max-height: 290px;
+      overflow-y: auto;
+    }
+    .sf-note {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      font-size: 0.86rem;
+    }
+
+    .poker-deck {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(74px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .poker-card {
+      aspect-ratio: 3 / 4;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      cursor: pointer;
+      font-weight: 800;
+      transition: all 0.16s ease;
+    }
+    .poker-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+    .poker-card.active {
+      border-color: var(--accent);
+      background: linear-gradient(160deg, var(--accent-bg), var(--card-2));
+      box-shadow: 0 0 0 2px var(--accent);
+    }
+    .poker-card .pv { font-size: 1.35rem; font-family: var(--mono); }
+    .poker-card .ps { font-size: 0.68rem; color: var(--muted); font-weight: 600; }
+
+    .poker-stage {
+      margin-top: 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 150px;
+      text-align: center;
+    }
+    .poker-big {
+      width: 112px;
+      height: 146px;
+      border-radius: 16px;
+      border: 2px solid var(--accent);
+      background: linear-gradient(145deg, var(--card-2), var(--card));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 12px 26px rgba(0,0,0,0.35);
+      cursor: pointer;
+      user-select: none;
+    }
+    .poker-big.hidden {
+      border-color: var(--accent-2);
+      background: repeating-linear-gradient(
+        45deg,
+        #1e293b,
+        #1e293b 10px,
+        #0f172a 10px,
+        #0f172a 20px
+      );
+    }
+    .poker-big .bv { font-size: 2.35rem; font-family: var(--mono); font-weight: 800; }
+    .poker-big .bs { font-size: 0.78rem; color: var(--muted); margin-top: 4px; }
+
+    .sprint-rows {
+      display: grid;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .sprint-row {
+      display: grid;
+      grid-template-columns: 1fr 110px auto;
+      gap: 8px;
+      align-items: center;
+    }
+
+    /* =========================================================================
+       MODAL & TOAST
+       ========================================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(2, 6, 23, 0.72);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%;
+      max-width: 520px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+    .modal h3 { margin: 0 0 10px; font-size: 1.12rem; }
+    .modal ol { padding-left: 20px; margin: 10px 0 16px; color: var(--text-soft); font-size: 0.9rem; }
+    .modal li { margin-bottom: 8px; }
+
+    .toast-wrap {
+      position: fixed;
+      bottom: calc(20px + var(--safe-b));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+      width: min(92vw, 440px);
+    }
+    .toast {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      text-align: center;
+      box-shadow: var(--shadow);
+      animation: fadeIn 0.2s ease;
+    }
+    .toast.ok { border-color: var(--ok); }
+    .toast.err { border-color: var(--err); }
+
+    /* =========================================================================
+       MOBILE FIXED BAR (<= 768px)
+       ========================================================================= */
+    .mobile-quiz-bar {
+      display: none;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 50;
+      background: var(--card);
+      border-top: 1px solid var(--border);
+      padding: 8px calc(12px + var(--safe-r)) calc(8px + var(--safe-b)) calc(12px + var(--safe-l));
+      gap: 8px;
+      justify-content: space-between;
+    }
+    .mobile-quiz-bar .btn { flex: 1; padding: 10px 6px; font-size: 0.82rem; }
+
+    @media (max-width: 900px) {
+      .quiz-layout { grid-template-columns: 1fr; }
+      .starfish-layout { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px) {
+      .mobile-quiz-bar.visible { display: flex; }
+      body.quiz-running .container { padding-bottom: calc(88px + var(--safe-b)); }
+      .quiz-nav-desktop { display: none; }
+      .brand-text p { display: none; }
+      .hero h2 { font-size: 1.18rem; }
+      .kbd-hint { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <!-- ======================== NAGŁÓWEK ======================== -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon">SQ</div>
+        <div class="brand-text">
+          <h1>Metodyki Wytwarzania Oprogramowania</h1>
+          <p id="headerSub">Agile i Scrum (W1–W6, Starfish)</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-sm" id="btnGhModal" title="Instrukcja GitHub Pages i iPhone">📲 GitHub Pages</button>
+        <button class="btn btn-sm" id="btnTheme" title="Przełącz motyw jasny/ciemny">🌙 Ciemny</button>
+      </div>
+    </div>
+    <nav class="tabs-bar" role="tablist" aria-label="Zakładki aplikacji">
+      <button class="tab-btn active" data-tab="start" role="tab">1. Start / Konfiguracja</button>
+      <button class="tab-btn" data-tab="quiz" role="tab">2. Quiz / Egzamin</button>
+      <button class="tab-btn" data-tab="stats" role="tab">3. Statystyki</button>
+      <button class="tab-btn" data-tab="cheatsheet" role="tab">4. Ściągawka &amp; Narzędzia</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- ======================== 1. START / KONFIGURACJA ======================== -->
+    <section class="tab-panel active" id="tab-start">
+      <div class="hero">
+        <div>
+          <h2>Metodyki Wytwarzania Oprogramowania — Agile i Scrum (W1–W6, Starfish)</h2>
+          <p>Offline’owy symulator egzaminu jednokrotnego wyboru (ABCD) z trybem Nauki, timerem, statystykami SVG, interaktywną rozgwiazdą Starfish, wykresem Standish Group, talią Planning Poker i kalkulatorem Velocity.</p>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-pill">
+            <span class="val" id="heroTotalQ">—</span>
+            <span class="lbl">pytań w bazie</span>
+          </div>
+          <div class="hero-pill">
+            <span class="val" id="heroMastered">0</span>
+            <span class="lbl">opanowanych</span>
+          </div>
+          <div class="hero-pill">
+            <span class="val" id="heroWrong">0</span>
+            <span class="lbl">błędne/flagi</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Karta wznowienia niedokończonej sesji -->
+      <div class="card resume-card mt-2" id="resumeCard" style="display:none;">
+        <div>
+          <strong id="resumeTitle">Masz niedokończoną sesję!</strong>
+          <div class="muted" id="resumeMeta" style="font-size:0.84rem; margin-top:2px;"></div>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-warn" id="btnResumeSession">▶ Wznów ostatnią sesję</button>
+          <button class="btn btn-danger" id="btnDiscardSession">Odrzuć</button>
+        </div>
+      </div>
+
+      <div class="card mt-2">
+        <div class="section-title">Szybkie presety</div>
+        <div class="pills" id="presetPills">
+          <button class="btn btn-sm btn-primary" data-preset="full" id="presetFullBtn">Pełna baza</button>
+          <button class="btn btn-sm" data-preset="exam50">Egzamin 50 pytań</button>
+          <button class="btn btn-sm" data-preset="quick20">Szybki Sprint 20 pytań</button>
+          <button class="btn btn-sm" data-preset="w1w3" id="presetW1W3Btn">W1 + W2 + W3</button>
+          <button class="btn btn-sm" data-preset="w4sf" id="presetW4SfBtn">W4 + Starfish</button>
+          <button class="btn btn-sm" data-preset="w5w6" id="presetW5W6Btn">W5 + W6</button>
+          <button class="btn btn-sm" data-preset="wrong" id="presetWrongBtn">Powtórka błędnych / oflagowanych</button>
+        </div>
+
+        <div class="section-title mt-3">1. Wybierz moduły / zakres</div>
+        <div class="lec-grid" id="lectureGrid"></div>
+
+        <div class="section-title mt-3">2. Wybierz tryb pracy</div>
+        <div class="mode-switch" id="modeSwitch">
+          <button class="mode-opt active" data-mode="exam">
+            <strong>🎓 Egzamin</strong>
+            <span>Wynik i wyjaśnienia dopiero po zakończeniu</span>
+          </button>
+          <button class="mode-opt" data-mode="learn">
+            <strong>💡 Nauka</strong>
+            <span>Natychmiastowe sprawdzenie i wyjaśnienie po odpowiedzi</span>
+          </button>
+        </div>
+
+        <div class="section-title mt-3">3. Ustawienia sesji</div>
+        <div class="config-grid">
+          <div class="field">
+            <label for="inpCount">Liczba pytań (<span id="lblMaxAvail">0</span> dostępnych)</label>
+            <input class="input" type="number" id="inpCount" min="1" value="222" />
+            <input type="range" id="rngCount" min="1" value="222" style="width:100%; margin-top:6px; accent-color:var(--accent);" />
+          </div>
+          <div class="field">
+            <label for="inpMinutes">Czas egzaminu (minuty, 0 = bez limitu)</label>
+            <input class="input" type="number" id="inpMinutes" min="0" max="300" value="90" />
+            <div class="muted" style="font-size:0.74rem; margin-top:4px;">Domyślnie: 90 min (5400 s)</div>
+          </div>
+          <div class="field">
+            <label for="selThreshold">Próg zaliczenia</label>
+            <select class="input" id="selThreshold">
+              <option value="50">50%</option>
+              <option value="60" selected>60% (domyślny)</option>
+              <option value="70">70%</option>
+              <option value="75">75%</option>
+              <option value="80">80%</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="toggle-list mt-3">
+          <label class="toggle-item"><input type="checkbox" id="chkShuffleQ" checked /> Tasuj kolejność pytań</label>
+          <label class="toggle-item"><input type="checkbox" id="chkShuffleOpt" checked /> Tasuj kolejność odpowiedzi ABCD</label>
+          <label class="toggle-item"><input type="checkbox" id="chkShowExpLearn" checked /> Pokaż wyjaśnienia w trybie Nauki</label>
+        </div>
+
+        <div class="mt-3" style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
+          <div class="muted" id="configSummary" style="font-size:0.86rem;"></div>
+          <button class="btn btn-primary btn-lg" id="btnStartQuiz">🚀 Rozpocznij sesję</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== 2. QUIZ / EGZAMIN ======================== -->
+    <section class="tab-panel" id="tab-quiz">
+      <div id="quizEmpty" class="card" style="text-align:center; padding:38px 20px;">
+        <h3 style="margin:0 0 8px;">Brak aktywnej sesji</h3>
+        <p class="muted" style="margin:0 0 16px;">Skonfiguruj zakres i uruchom quiz w zakładce <strong>Start / Konfiguracja</strong>.</p>
+        <button class="btn btn-primary" id="btnGoStart">Przejdź do konfiguracji</button>
+      </div>
+
+      <div id="quizActive" style="display:none;">
+        <div class="quiz-top">
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <strong class="mono" id="qCounter">1 / —</strong>
+            <span class="badge" id="qLecBadge">W4</span>
+            <span class="badge" id="qModeBadge">Egzamin</span>
+          </div>
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <span class="timer-pill" id="qTimer">90:00</span>
+            <button class="btn btn-sm" id="btnPause">⏸ Pauza</button>
+            <button class="btn btn-sm" id="btnFlag">🚩 Flaga</button>
+            <button class="btn btn-sm btn-danger" id="btnFinishQuiz">Zakończ</button>
+          </div>
+        </div>
+
+        <div class="progress-track">
+          <div class="progress-fill" id="quizProgress"></div>
+        </div>
+
+        <div class="quiz-layout">
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+              <span class="badge mono" id="qIdBadge">W4_01</span>
+              <span class="muted" style="font-size:0.78rem;" id="qAnsweredInfo"></span>
+            </div>
+            <div class="question-text" id="qText"></div>
+            <div class="options-list" id="qOptions"></div>
+            <div class="explain-box" id="qExplain" style="display:none;"></div>
+
+            <div class="quiz-nav-desktop">
+              <button class="btn" id="btnPrev">← Poprzednie</button>
+              <button class="btn" id="btnToggleGridMobile">Siatka pytań</button>
+              <button class="btn btn-primary" id="btnNext">Następne →</button>
+            </div>
+            <div class="kbd-hint">
+              <span><kbd>1</kbd>–<kbd>4</kbd> lub <kbd>A</kbd>–<kbd>D</kbd> wybór</span>
+              <span><kbd>←</kbd> / <kbd>→</kbd> nawigacja</span>
+              <span><kbd>F</kbd> flaga</span>
+            </div>
+          </div>
+
+          <aside class="card" id="qGridCard">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+              <div class="section-title" style="margin:0;">Nawigacja po pytaniach</div>
+              <span class="muted mono" style="font-size:0.74rem;" id="qGridCount">0/0</span>
+            </div>
+            <div class="qgrid" id="qGrid"></div>
+            <div class="muted" style="font-size:0.74rem; margin-top:10px; line-height:1.4;">
+              Niebieski = odpowiedziane · Żółta kropka = flaga · Zielony/Czerwony = wynik (Nauka).
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <!-- Ekran podsumowania -->
+      <div id="quizSummary" style="display:none;">
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:14px; flex-wrap:wrap;">
+            <div>
+              <span class="badge" id="sumStatusBadge">ZDANY</span>
+              <h2 style="margin:8px 0 4px;" id="sumHeadline">Wynik: —</h2>
+              <div class="muted" id="sumMeta" style="font-size:0.88rem;"></div>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn btn-warn" id="btnRetryWrongSum">Powtórz błędne i oflagowane</button>
+              <button class="btn btn-primary" id="btnNewSessionSum">Nowa sesja</button>
+            </div>
+          </div>
+
+          <div class="kpi-grid mt-3" id="sumKpis"></div>
+          <div class="mt-3">
+            <div class="section-title">Rozbicie wyników per moduł</div>
+            <div id="sumBars"></div>
+          </div>
+        </div>
+
+        <div class="card mt-2">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:12px;">
+            <div class="section-title" style="margin:0;">Przegląd odpowiedzi</div>
+            <div class="pills" id="reviewFilters">
+              <button class="btn btn-sm btn-primary" data-rfilter="all">Wszystkie</button>
+              <button class="btn btn-sm" data-rfilter="wrong">Błędne</button>
+              <button class="btn btn-sm" data-rfilter="unanswered">Nieodpowiedziane</button>
+              <button class="btn btn-sm" data-rfilter="flagged">Oflagowane</button>
+            </div>
+          </div>
+          <div id="reviewList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== 3. STATYSTYKI ======================== -->
+    <section class="tab-panel" id="tab-stats">
+      <div class="kpi-grid" id="statsKpis"></div>
+
+      <div class="card mt-2">
+        <div class="section-title">Skuteczność per moduł (SVG)</div>
+        <div id="statsSvgWrap" style="width:100%; overflow-x:auto;"></div>
+      </div>
+
+      <div class="card mt-2">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:12px;">
+          <div class="section-title" style="margin:0;">Historia podejść</div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-sm btn-cyan" id="btnExportJson">⬇ Eksport JSON</button>
+            <label class="btn btn-sm" style="cursor:pointer;">
+              ⬆ Import JSON
+              <input type="file" id="inpImportJson" accept="application/json" style="display:none;" />
+            </label>
+            <button class="btn btn-sm btn-danger" id="btnResetStats">Reset danych</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Data</th>
+                <th>Tryb</th>
+                <th>Zakres</th>
+                <th>Wynik</th>
+                <th>%</th>
+                <th>Próg</th>
+                <th>Czas</th>
+                <th>Akcja</th>
+              </tr>
+            </thead>
+            <tbody id="historyBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== 4. ŚCIĄGAWKA & NARZĘDZIA ======================== -->
+    <section class="tab-panel" id="tab-cheatsheet">
+      <!-- Cykl Scruma i role (W4) -->
+      <div class="card">
+        <div class="section-title">Cykl Scruma (SVG) oraz role i zasady (W4)</div>
+        <div style="width:100%; overflow-x:auto; margin-bottom:12px;">
+          <svg viewBox="0 0 860 155" width="100%" style="min-width:600px; display:block;" role="img" aria-label="Cykl Scruma">
+            <rect x="8" y="34" width="136" height="68" rx="12" fill="rgba(56,189,248,0.12)" stroke="#38bdf8" stroke-width="1.5"/>
+            <text x="76" y="62" text-anchor="middle" fill="#f1f5f9" font-size="13" font-weight="700">Backlog</text>
+            <text x="76" y="81" text-anchor="middle" fill="#94a3b8" font-size="11">Produktu (PO)</text>
+
+            <path d="M146 68 L178 68" stroke="#94a3b8" stroke-width="2" marker-end="url(#arr)"/>
+            <rect x="180" y="34" width="142" height="68" rx="12" fill="rgba(99,102,241,0.14)" stroke="#6366f1" stroke-width="1.5"/>
+            <text x="251" y="62" text-anchor="middle" fill="#f1f5f9" font-size="13" font-weight="700">Planowanie</text>
+            <text x="251" y="81" text-anchor="middle" fill="#94a3b8" font-size="11">Co i jak dalej?</text>
+
+            <path d="M324 68 L356 68" stroke="#94a3b8" stroke-width="2"/>
+            <rect x="358" y="20" width="144" height="96" rx="14" fill="rgba(34,197,94,0.12)" stroke="#22c55e" stroke-width="1.8"/>
+            <text x="430" y="54" text-anchor="middle" fill="#f1f5f9" font-size="14" font-weight="800">Sprint</text>
+            <text x="430" y="74" text-anchor="middle" fill="#4ade80" font-size="11">Daily Scrum (24 h)</text>
+            <text x="430" y="94" text-anchor="middle" fill="#94a3b8" font-size="11">Zespół (6 ± 3)</text>
+
+            <path d="M504 68 L536 68" stroke="#94a3b8" stroke-width="2"/>
+            <rect x="538" y="34" width="142" height="68" rx="12" fill="rgba(245,158,11,0.14)" stroke="#f59e0b" stroke-width="1.5"/>
+            <text x="609" y="62" text-anchor="middle" fill="#f1f5f9" font-size="13" font-weight="700">Przegląd Sprintu</text>
+            <text x="609" y="81" text-anchor="middle" fill="#94a3b8" font-size="11">Co zbudowaliśmy?</text>
+
+            <path d="M682 68 L710 68" stroke="#94a3b8" stroke-width="2"/>
+            <rect x="712" y="34" width="140" height="68" rx="12" fill="rgba(168,85,247,0.14)" stroke="#a855f7" stroke-width="1.5"/>
+            <text x="782" y="62" text-anchor="middle" fill="#f1f5f9" font-size="13" font-weight="700">Retrospektywa</text>
+            <text x="782" y="81" text-anchor="middle" fill="#94a3b8" font-size="11">Jak pracowaliśmy?</text>
+
+            <path d="M782 104 Q782 140 430 140 Q76 140 76 106" fill="none" stroke="#a855f7" stroke-width="1.6" stroke-dasharray="5 5"/>
+            <text x="430" y="134" text-anchor="middle" fill="#c084fc" font-size="11" font-weight="600">Wnioski z Retrospektywy → Backlog Produktu (12. zasada Agile)</text>
+          </svg>
+        </div>
+
+        <div class="two-col">
+          <div class="card-soft">
+            <strong>Role i zasady (W4)</strong>
+            <ul style="margin:8px 0 0; padding-left:18px; font-size:0.86rem; color:var(--text-soft);">
+              <li><strong>Scrum Master</strong> — jak trener sportowy (Agile Coach); facylitator (neutralny wobec tematów), usuwa przeszkody, buduje bezpieczne środowisko, dba o praktyki inżynierskie.</li>
+              <li><strong>Product Owner</strong> — maksymalizuje wartość produktu, utrzymuje aktualny i uporządkowany Backlog Produktu, decyduje o wydaniu Przyrostu.</li>
+              <li><strong>Zespół deweloperski</strong> — interdyscyplinarny (programista, tester, UX/UI, DevOps), wspólna rola członka zespołu, <strong>6 ± 3</strong> (wg Scrum Guide 2020: cały Scrum Team zwykle ≤ 10 osób).</li>
+              <li><strong>3 zasady:</strong> 1 PO, 1 Backlog Produktu, 1 osoba = 1 zespół.</li>
+            </ul>
+          </div>
+          <div class="card-soft">
+            <strong>5 etapów Retrospektywy (Derby &amp; Larsen) i metody</strong>
+            <ol style="margin:8px 0 6px; padding-left:18px; font-size:0.86rem; color:var(--text-soft);">
+              <li>Przygotowanie sceny</li>
+              <li>Zebranie danych (np. metryki błędów, stabilności)</li>
+              <li>Wygenerowanie spostrzeżeń</li>
+              <li>Decyzja, co robić (plan wdrożenia)</li>
+              <li>Zamknięcie</li>
+            </ol>
+            <div style="font-size:0.82rem; color:var(--muted);">
+              Metody facylitacji: <strong>LLL</strong> (Like, Doesn’t Like, Would Like) · <strong>Add / Keep / Remove</strong> · <strong>Start / Stop / Continue</strong> · <strong>KALM</strong> (Keep, Add, Less, More).
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interaktywna rozgwiazda Starfish -->
+      <div class="card mt-2">
+        <div class="section-title">Interaktywna rozgwiazda Starfish (Retrospekcja)</div>
+        <div class="starfish-layout">
+          <div>
+            <svg viewBox="0 0 360 320" width="100%" style="display:block;" aria-label="Diagram Starfish">
+              <!-- 5 ramion -->
+              <g font-family="system-ui,sans-serif" font-size="11" font-weight="700" text-anchor="middle">
+                <line x1="180" y1="160" x2="180" y2="28" stroke="#334155" stroke-width="1.5"/>
+                <line x1="180" y1="160" x2="310" y2="118" stroke="#334155" stroke-width="1.5"/>
+                <line x1="180" y1="160" x2="262" y2="280" stroke="#334155" stroke-width="1.5"/>
+                <line x1="180" y1="160" x2="98" y2="280" stroke="#334155" stroke-width="1.5"/>
+                <line x1="180" y1="160" x2="50" y2="118" stroke="#334155" stroke-width="1.5"/>
+
+                <circle cx="180" cy="48" r="34" fill="rgba(34,197,94,0.18)" stroke="#22c55e" stroke-width="1.8"/>
+                <text x="180" y="45" fill="#4ade80">START</text>
+                <text x="180" y="60" fill="#cbd5e1" font-size="9.5">Rozpocząć</text>
+
+                <circle cx="290" cy="126" r="34" fill="rgba(239,68,68,0.18)" stroke="#ef4444" stroke-width="1.8"/>
+                <text x="290" y="123" fill="#f87171">STOP</text>
+                <text x="290" y="138" fill="#cbd5e1" font-size="9.5">Zatrzymać</text>
+
+                <circle cx="248" cy="260" r="34" fill="rgba(56,189,248,0.18)" stroke="#38bdf8" stroke-width="1.8"/>
+                <text x="248" y="257" fill="#38bdf8">CONTINUE</text>
+                <text x="248" y="272" fill="#cbd5e1" font-size="9.5">Kontynuować</text>
+
+                <circle cx="112" cy="260" r="34" fill="rgba(168,85,247,0.18)" stroke="#a855f7" stroke-width="1.8"/>
+                <text x="112" y="257" fill="#c084fc">MORE OF</text>
+                <text x="112" y="272" fill="#cbd5e1" font-size="9.5">Więcej</text>
+
+                <circle cx="70" cy="126" r="34" fill="rgba(245,158,11,0.18)" stroke="#f59e0b" stroke-width="1.8"/>
+                <text x="70" y="123" fill="#fbbf24">LESS OF</text>
+                <text x="70" y="138" fill="#cbd5e1" font-size="9.5">Mniej</text>
+
+                <circle cx="180" cy="160" r="28" fill="#1e293b" stroke="#64748b" stroke-width="1.5"/>
+                <text x="180" y="157" fill="#f1f5f9" font-size="10">STARFISH</text>
+                <text x="180" y="170" fill="#94a3b8" font-size="8.5">5 obszarów</text>
+              </g>
+            </svg>
+          </div>
+          <div>
+            <ul style="margin:0 0 12px; padding-left:18px; font-size:0.84rem; color:var(--text-soft); line-height:1.45;">
+              <li><strong>1. Start (Rozpocząć):</strong> Co powinniśmy zacząć robić? Nowe pomysły lub działania, które mogą poprawić efektywność zespołu.</li>
+              <li><strong>2. Stop (Zatrzymać):</strong> Co powinniśmy przestać robić? Czynności, które nie przynoszą korzyści, są nieefektywne lub destrukcyjne.</li>
+              <li><strong>3. Continue (Kontynuować):</strong> Co robimy dobrze i powinniśmy kontynuować? Działania, które przynoszą pozytywne rezultaty.</li>
+              <li><strong>4. More of (Więcej):</strong> Co powinniśmy robić częściej? Rzeczy, które działają dobrze, ale mogłyby być jeszcze bardziej widoczne lub powszechne.</li>
+              <li><strong>5. Less of (Mniej):</strong> Co powinniśmy robić rzadziej? Czynności, które mają wartość, ale ich nadmiar staje się problematyczny.</li>
+            </ul>
+
+            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+              <select class="input" id="sfCat" style="width:auto; min-width:150px;">
+                <option value="start">Start (Rozpocząć)</option>
+                <option value="stop">Stop (Zatrzymać)</option>
+                <option value="continue">Continue (Kontynuować)</option>
+                <option value="more">More of (Więcej)</option>
+                <option value="less">Less of (Mniej)</option>
+              </select>
+              <input class="input" id="sfInput" placeholder="Dodaj karteczkę retrospekcji…" style="flex:1; min-width:180px;" />
+              <button class="btn btn-primary" id="btnSfAdd">Dodaj</button>
+            </div>
+            <div class="pills" id="sfFilters" style="margin-bottom:8px;">
+              <button class="btn btn-sm btn-primary" data-sff="all">Wszystkie</button>
+              <button class="btn btn-sm" data-sff="start">Start</button>
+              <button class="btn btn-sm" data-sff="stop">Stop</button>
+              <button class="btn btn-sm" data-sff="continue">Continue</button>
+              <button class="btn btn-sm" data-sff="more">More of</button>
+              <button class="btn btn-sm" data-sff="less">Less of</button>
+            </div>
+            <div class="starfish-notes" id="sfNotes"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DoD i Standish Group (W5) -->
+      <div class="card mt-2">
+        <div class="section-title">DoD, Backlog i Nadprodukcja — Standish Group (W5)</div>
+        <div class="two-col">
+          <div class="card-soft" style="font-size:0.86rem;">
+            <strong>DoD vs Kryteria Akceptacji</strong>
+            <ul style="margin:6px 0 10px; padding-left:18px; color:var(--text-soft);">
+              <li><strong>DoD (Definition of Done):</strong> wspólna dla wszystkich elementów Backlogu (np. code review, testy, aktualna dokumentacja).</li>
+              <li><strong>Kryteria Akceptacji:</strong> unikalne dla każdego elementu (np. logowanie e-mailem i komunikat przy błędnym haśle).</li>
+              <li><strong>Idealna DoD (7 kroków):</strong> kod, testy akceptacyjne, bez błędów, integracyjne, regresyjne, obciążeniowe i dokumentacja → PSPI.</li>
+              <li><strong>Minimalna DoD:</strong> odkładanie kroków „na później” tworzy narastający dług techniczny.</li>
+            </ul>
+            <strong>3 zasady pracy &amp; Backlog:</strong> pionowa ścieżka wartości · PO (priorytety) + zespół z użytkownikami · Kto? Co? Dlaczego? · Góra („Teraz”), środek (1–2 Sprinty), dół („Później albo wcale”).
+          </div>
+
+          <div class="card-soft">
+            <div style="font-size:0.82rem; font-weight:700; margin-bottom:6px;">Standish Group — XP 2002 (64% rzadko lub wcale)</div>
+            <svg viewBox="0 0 360 118" width="100%" style="display:block; margin-bottom:10px;">
+              <g font-family="ui-monospace,monospace" font-size="10">
+                <text x="2" y="16" fill="#cbd5e1">Zawsze (7%)</text>
+                <rect x="112" y="6" width="28" height="12" rx="4" fill="#22c55e"/>
+                <text x="2" y="38" fill="#cbd5e1">Często (13%)</text>
+                <rect x="112" y="28" width="52" height="12" rx="4" fill="#38bdf8"/>
+                <text x="2" y="60" fill="#cbd5e1">Czasami (16%)</text>
+                <rect x="112" y="50" width="64" height="12" rx="4" fill="#6366f1"/>
+                <text x="2" y="82" fill="#cbd5e1">Rzadko (19%)</text>
+                <rect x="112" y="72" width="76" height="12" rx="4" fill="#f59e0b"/>
+                <text x="2" y="104" fill="#cbd5e1">Nigdy (45%)</text>
+                <rect x="112" y="94" width="180" height="12" rx="4" fill="#ef4444"/>
+              </g>
+            </svg>
+            <div style="font-size:0.82rem; font-weight:700; margin-bottom:6px;">Standish Group — CHAOS Manifesto 2013</div>
+            <svg viewBox="0 0 360 72" width="100%" style="display:block;">
+              <g font-family="ui-monospace,monospace" font-size="10">
+                <text x="2" y="16" fill="#cbd5e1">Często (20%)</text>
+                <rect x="128" y="6" width="80" height="12" rx="4" fill="#22c55e"/>
+                <text x="2" y="38" fill="#cbd5e1">Czasami (30%)</text>
+                <rect x="128" y="28" width="120" height="12" rx="4" fill="#f59e0b"/>
+                <text x="2" y="60" fill="#cbd5e1">Rzadko/nigdy (50%)</text>
+                <rect x="128" y="50" width="200" height="12" rx="4" fill="#ef4444"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Planning Poker (W6) -->
+      <div class="card mt-2">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+          <div class="section-title" style="margin:0;">Poker Planistyczny — Planning Poker (W6)</div>
+          <div class="pills" id="pokerControls">
+            <button class="btn btn-sm btn-primary" data-scale="fib">Fibonacci</button>
+            <button class="btn btn-sm" data-scale="pow2">Potęgi dwójki</button>
+            <button class="btn btn-sm" data-scale="tshirt">Koszulki</button>
+            <button class="btn btn-sm" data-scale="colors">Kolory</button>
+            <button class="btn btn-sm btn-cyan" id="btnPokerMask">Ukryj kartę</button>
+          </div>
+        </div>
+        <div class="poker-deck" id="pokerDeck"></div>
+        <div class="poker-stage">
+          <div class="poker-big" id="pokerBig" title="Kliknij, aby ukryć lub odkryć kartę">
+            <div class="bv" id="pokerBigVal">5</div>
+            <div class="bs" id="pokerBigSub">SP</div>
+          </div>
+          <div class="muted" style="font-size:0.78rem; margin-top:10px;" id="pokerHint">
+            Kliknij wybraną kartę lub przycisk powyżej, aby ukryć rewers na czas cichego głosowania.
+          </div>
+        </div>
+      </div>
+
+      <!-- Kalkulator Velocity (W6) -->
+      <div class="card mt-2">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
+          <div class="section-title" style="margin:0;">Kalkulator Velocity (W6)</div>
+          <button class="btn btn-sm btn-cyan" id="btnAddSprint">+ Dodaj Sprint</button>
+        </div>
+        <div class="two-col">
+          <div>
+            <div class="sprint-rows" id="sprintRows"></div>
+            <div class="kpi-grid" id="velocityKpis" style="grid-template-columns: repeat(2, 1fr);"></div>
+          </div>
+          <div class="card-soft">
+            <div style="font-size:0.8rem; color:var(--muted); margin-bottom:6px;">Wykres dostarczonych Story Points (SVG)</div>
+            <div id="velocitySvgWrap"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Mobile Bottom Quiz Bar -->
+  <div class="mobile-quiz-bar" id="mobileQuizBar">
+    <button class="btn" id="mPrev">← Poprz.</button>
+    <button class="btn" id="mFlag">🚩 Flaga</button>
+    <button class="btn btn-primary" id="mNext">Nast. →</button>
+  </div>
+
+  <!-- Modal GitHub Pages -->
+  <div class="modal-backdrop" id="ghModal">
+    <div class="modal">
+      <h3>📲 Uruchomienie na GitHub Pages i iPhonie</h3>
+      <ol>
+        <li>Utwórz repozytorium na GitHubie i wgraj ten plik jako <code>index.html</code>.</li>
+        <li>Wejdź w <strong>Settings → Pages → Source: Branch <code>main</code>, <code>/ (root)</code></strong> i kliknij <strong>Save</strong>.</li>
+        <li>Otwórz link strony na iPhonie w <strong>Safari → Udostępnij → „Dodaj do ekranu początkowego”</strong>.</li>
+      </ol>
+      <div style="display:flex; justify-content:flex-end;">
+        <button class="btn btn-primary" id="btnCloseGhModal">Zamknij</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-wrap" id="toastWrap"></div>
+
+  <!-- ======================== BAZA PYTAŃ (238 PYTAŃ) ======================== -->
+  <script id="questions-data">
+const LECTURES = {
+  W1: { id: 'W1', name: 'Wykład 1 — Niewiadome, Cynefin, modele i Agile', short: 'W1: Cynefin i Agile', date: '01.10.2026', color: '#ec4899' },
+  W2: { id: 'W2', name: 'Wykład 2 — Definicja, role, artefakty i wartości Scruma', short: 'W2: Podstawy Scruma', date: '09.10.2026', color: '#14b8a6' },
+  W3: { id: 'W3', name: 'Wykład 3 — Wydarzenia Scruma i praca w Sprincie', short: 'W3: Wydarzenia', date: '17.10.2026', color: '#818cf8' },
+  W4: { id: 'W4', name: 'Wykład 4 — Retrospektywa i Role w Scrumie', short: 'W4: Retro i Role', date: '23.10.2026', color: '#38bdf8' },
+  SF: { id: 'SF', name: 'Metoda Starfish (technika retrospekcji)', short: 'Starfish', date: 'Materiał dodatkowy', color: '#a855f7' },
+  W5: { id: 'W5', name: 'Wykład 5 — Przyrost Produktu, DoD i Backlog', short: 'W5: Przyrost i DoD', date: '20.11.2026', color: '#22c55e' },
+  W6: { id: 'W6', name: 'Wykład 6 — Zwinne planowanie i Planning Poker', short: 'W6: Estymacja i Poker', date: '27.11.2026', color: '#f59e0b' },
+  EXT: { id: 'EXT', name: 'Dodatkowe — Manifest Agile i Scrum Guide 2020', short: 'Dodatkowe', date: 'Spoza slajdów', color: '#94a3b8' }
+};
+
+const QUESTIONS = [
+  // === W1: 34 pytań ===
+  { id: 'W1_01', lec: 'W1', q: "Jaka jest forma zaliczenia przedmiotu według wykładu 1?", options: ["Egzamin pisemny tylko z wykładu", "Zaliczenie bez oceny z samego projektu", "Egzamin ustny z wykładu i projektu", "Zaliczenie z oceną z wykładu i z projektu"], correct: 3, exp: "Slajd „Przedmiot”: zarówno wykład, jak i projekt kończą się zaliczeniem z oceną." },
+  { id: 'W1_02', lec: 'W1', q: "Czym są ryzyka w ujęciu z wykładu 1?", options: ["Nie wiemy, czego nie wiemy, i odkrywamy to w trakcie pracy", "Wiemy wszystko, więc nie musimy planować reakcji", "Wiemy, czego nie wiemy, więc możemy zaplanować reakcję", "Są to błędy wykryte dopiero po wdrożeniu produktu"], correct: 2, exp: "Ryzyka da się przewidzieć i zaplanować na nie reakcję." },
+  { id: 'W1_03', lec: 'W1', q: "Czym są niewiadome w ujęciu z wykładu 1?", options: ["Wiemy, czego nie wiemy, i planujemy reakcję z góry", "Nie wiemy, czego nie wiemy, i odkrywamy to w trakcie pracy", "Są to zadania, których jeszcze nikt nie wycenił", "Są to wymagania spisane na początku projektu"], correct: 1, exp: "Niewiadome odkrywamy dopiero w trakcie pracy." },
+  { id: 'W1_04', lec: 'W1', q: "Które trzy obszary niewiadomych w tworzeniu produktów wymienia wykład 1?", options: ["Budżet, harmonogram i zakres", "Rynek, technologia i ludzie", "Analiza, implementacja i testy", "Klient, umowa i dokumentacja"], correct: 1, exp: "Niewiadome dotyczą rynku, technologii i ludzi." },
+  { id: 'W1_05', lec: 'W1', q: "Pytanie „Czego naprawdę potrzebują klienci?” należy do obszaru niewiadomych:", options: ["Rynek", "Technologia", "Ludzie", "Dokumentacja"], correct: 0, exp: "Pytania o klientów i ich potrzeby należą do obszaru „Rynek”." },
+  { id: 'W1_06', lec: 'W1', q: "Pytanie „Jak połączyć istniejące i nowe systemy?” należy do obszaru niewiadomych:", options: ["Rynek", "Ludzie", "Finanse", "Technologia"], correct: 3, exp: "Integracja systemów, narzędzia i rozwiązania to obszar „Technologia”." },
+  { id: 'W1_07', lec: 'W1', q: "Pytanie „W jaki sposób ludzie będą pracować razem?” należy do obszaru niewiadomych:", options: ["Rynek", "Technologia", "Ludzie", "Harmonogram"], correct: 2, exp: "Skład zespołu i sposób współpracy to obszar „Ludzie”." },
+  { id: 'W1_08', lec: 'W1', q: "Kto jest autorem modelu Cynefin?", options: ["Ron Jeffries", "Robert C. Martin", "Dave Snowden", "Chromatic"], correct: 2, exp: "Wykład 1: model Cynefin (Dave Snowden)." },
+  { id: 'W1_09', lec: 'W1', q: "W którym obszarze związek przyczynowo-skutkowy jest widoczny dla wszystkich?", options: ["Skomplikowany", "Oczywisty", "Złożony", "Chaos"], correct: 1, exp: "W obszarze oczywistym liczba niewiadomych jest minimalna." },
+  { id: 'W1_10', lec: 'W1', q: "W którym obszarze do zrozumienia problemu potrzebna jest wiedza ekspercka?", options: ["Skomplikowany", "Oczywisty", "Złożony", "Chaos"], correct: 0, exp: "Obszar skomplikowany: niewiadome jednego rodzaju, potrzebna wiedza ekspercka." },
+  { id: 'W1_11', lec: 'W1', q: "W którym obszarze związek przyczyny i skutku można zaobserwować dopiero z perspektywy czasu?", options: ["Oczywisty", "Skomplikowany", "Chaos", "Złożony"], correct: 3, exp: "W obszarze złożonym jest znacząca liczba niewiadomych, a zależności widać po czasie." },
+  { id: 'W1_12', lec: 'W1', q: "W którym obszarze niewiadomych jest tak dużo, że nie potrafimy odkryć zależności?", options: ["Złożony", "Skomplikowany", "Oczywisty", "Chaos"], correct: 3, exp: "To definicja obszaru chaosu." },
+  { id: 'W1_13', lec: 'W1', q: "Jaka sekwencja działań odpowiada obszarowi złożonemu?", options: ["Rozpoznaj → Analizuj → Reaguj", "Działaj → Rozpoznaj → Reaguj", "Badaj → Rozpoznaj → Reaguj", "Rozpoznaj → Kategoryzuj → Reaguj"], correct: 2, exp: "Złożony: badaj, rozpoznaj, reaguj (praktyki wyłaniające się)." },
+  { id: 'W1_14', lec: 'W1', q: "Jaka sekwencja działań odpowiada obszarowi skomplikowanemu?", options: ["Badaj → Rozpoznaj → Reaguj", "Rozpoznaj → Analizuj → Reaguj", "Działaj → Rozpoznaj → Reaguj", "Rozpoznaj → Kategoryzuj → Reaguj"], correct: 1, exp: "Skomplikowany: rozpoznaj, analizuj, reaguj (dobre praktyki)." },
+  { id: 'W1_15', lec: 'W1', q: "Jaka sekwencja działań odpowiada obszarowi chaosu?", options: ["Działaj → Rozpoznaj → Reaguj", "Badaj → Rozpoznaj → Reaguj", "Rozpoznaj → Analizuj → Reaguj", "Rozpoznaj → Kategoryzuj → Reaguj"], correct: 0, exp: "W chaosie najpierw się działa (praktyki nowatorskie)." },
+  { id: 'W1_16', lec: 'W1', q: "Jaki rodzaj praktyk przypisano obszarowi oczywistemu?", options: ["Najlepsze praktyki", "Dobre praktyki", "Praktyki wyłaniające się", "Praktyki nowatorskie"], correct: 0, exp: "Oczywisty: najlepsze praktyki; skomplikowany: dobre; złożony: wyłaniające się; chaos: nowatorskie." },
+  { id: 'W1_17', lec: 'W1', q: "Które trzy podejścia do tworzenia produktu omawia wykład 1?", options: ["Waterfall, Kanban, Extreme Programming", "Model spiralny, model V, model przyrostowy", "Scrum, LeSS, brak dokumentacji", "Brak procesu, model predykcyjny, model adaptacyjny"], correct: 3, exp: "To trzy podejścia: brak procesu, predykcyjne i adaptacyjne." },
+  { id: 'W1_18', lec: 'W1', q: "Która cecha jest zaletą braku procesu?", options: ["Przejrzystość postępu prac względem planu", "Powtarzalność ułatwiająca poprawę sposobu pracy", "Lekkość, czyli brak zbędnego narzutu procesowego", "Dokumentacja przekazująca wiedzę w firmie"], correct: 2, exp: "Zalety braku procesu to lekkość i elastyczność." },
+  { id: 'W1_19', lec: 'W1', q: "Która cecha jest wadą braku procesu?", options: ["Nadmiar dokumentacji i formalnych bramek", "Brak przejrzystości i kontroli nad postępem", "Konieczność zebrania wszystkich wymagań z góry", "Zbędny narzut z góry zdefiniowanych faz"], correct: 1, exp: "Bez planu nie da się porównać postępu z planem." },
+  { id: 'W1_20', lec: 'W1', q: "Jak inaczej nazywa się w wykładzie model predykcyjny?", options: ["Scrum", "Waterfall (kaskadowy)", "Extreme Programming", "Model iteracyjny"], correct: 1, exp: "Wykład: model predykcyjny (waterfall)." },
+  { id: 'W1_21', lec: 'W1', q: "Jaka jest kolejność faz modelu waterfall na slajdzie?", options: ["Wymagania → Projekt → Implementacja → Testy → Wdrożenie", "Projekt → Wymagania → Implementacja → Testy → Wdrożenie", "Wymagania → Implementacja → Projekt → Wdrożenie → Testy", "Wymagania → Projekt → Testy → Implementacja → Wdrożenie"], correct: 0, exp: "Fazy następują kaskadowo jedna po drugiej." },
+  { id: 'W1_22', lec: 'W1', q: "Która z poniższych cech jest zaletą modelu predykcyjnego?", options: ["Pozwala tanio wprowadzać zmiany w trakcie projektu", "Szybko dostarcza wartość i informację zwrotną", "Eliminuje potrzebę tworzenia dokumentacji", "Umożliwia zaplanowanie harmonogramu i kosztów"], correct: 3, exp: "Predykcyjny ułatwia planowanie prac, harmonogramu i kosztów." },
+  { id: 'W1_23', lec: 'W1', q: "Jakie założenie jest wadą modelu predykcyjnego?", options: ["Wymagania będą odkrywane dopiero po każdej iteracji", "Zespół sam decyduje o zakresie w każdym Sprincie", "Wszystkie informacje da się zebrać na początku jako wymagania", "Projekt może zmienić kierunek po każdej informacji zwrotnej"], correct: 2, exp: "Waterfall zakłada kompletne wymagania na starcie." },
+  { id: 'W1_24', lec: 'W1', q: "Jak w modelu predykcyjnym liczy się postęp?", options: ["Jako liczbę działających przyrostów u klienta", "Jako zadowolenie użytkowników po iteracji", "Jako procent wykonanych zadań", "Jako liczbę eksperymentów potwierdzających hipotezy"], correct: 2, exp: "Wada ze slajdu: postęp to procent wykonanych zadań." },
+  { id: 'W1_25', lec: 'W1', q: "Jak w modelu predykcyjnym traktuje się zmiany?", options: ["Są tanie i oczekiwane po każdej iteracji", "Są kosztowne i trudne, więc się ich unika", "Są wprowadzane codziennie bez przeplanowania", "Są obowiązkowe na końcu każdej fazy"], correct: 1, exp: "Zmiany wymagają przeplanowania projektu." },
+  { id: 'W1_26', lec: 'W1', q: "Która z poniższych cech jest zaletą modelu adaptacyjnego?", options: ["Szybko dostarcza wartość i pozwala reagować na informację zwrotną", "Gwarantuje stały zakres i koszt znany od pierwszego dnia", "Nie wymaga od zespołu wielu kompetencji", "Przenosi pracę kolejno między działami funkcjonalnymi"], correct: 0, exp: "Model adaptacyjny jest otwarty na zmianę i skupia się na wartości." },
+  { id: 'W1_27', lec: 'W1', q: "Czego wymaga od zespołu model adaptacyjny?", options: ["Wąskiej specjalizacji w jednym komponencie", "Zebrania kompletnych wymagań przed startem", "Podziału na osobne działy analizy, dev i testów", "Wszystkich kompetencji potrzebnych do dostarczenia wartości"], correct: 3, exp: "To jedna z wad (wyzwań) modelu adaptacyjnego." },
+  { id: 'W1_28', lec: 'W1', q: "Dlaczego w modelu adaptacyjnym potrzebna jest jasna wizja celu?", options: ["Bo zmiany są w nim zabronione", "Bo nie zbiera się informacji zwrotnej", "Bo postęp liczy się jako procent zadań", "Bo prace mogą trwać w nieskończoność"], correct: 3, exp: "Bez wizji tego, co chcemy osiągnąć, iteracje mogą się nie kończyć." },
+  { id: 'W1_29', lec: 'W1', q: "Jakie podejście wykład zaleca dla obszaru skomplikowanego?", options: ["Model adaptacyjny", "Brak procesu", "Model predykcyjny", "Najpierw działanie, by opanować sytuację"], correct: 2, exp: "Skomplikowany → predykcyjny; złożony → adaptacyjny." },
+  { id: 'W1_30', lec: 'W1', q: "Jakie podejście wykład zaleca dla obszaru złożonego?", options: ["Model predykcyjny", "Model adaptacyjny", "Brak procesu", "Model waterfall z dodatkowymi testami"], correct: 1, exp: "Problemy złożone wymagają podejścia adaptacyjnego." },
+  { id: 'W1_31', lec: 'W1', q: "Co według wykładu 1 jest ważniejsze od szybkiego dostarczania nowych funkcji?", options: ["Szybkie uczenie się", "Obszerna dokumentacja", "Ścisłe trzymanie się planu", "Szybkie podpisywanie umów"], correct: 0, exp: "Cytat ze slajdu podkreśla wagę szybkiego uczenia się." },
+  { id: 'W1_32', lec: 'W1', q: "Jaki cykl działania zespołów Agile pokazano na wykładzie 1?", options: ["Planowanie → Realizacja → Ocena → kolejna iteracja", "Analiza → Umowa → Implementacja → Zamknięcie", "Wymagania → Projekt → Testy → Archiwizacja", "Hipoteza → Budżet → Wdrożenie → Koniec"], correct: 0, exp: "Agile dzieli projekt na etapy w cyklu planowania, realizacji i oceny." },
+  { id: 'W1_33', lec: 'W1', q: "Ile wartości i zasad zawiera Manifest Agile?", options: ["12 wartości i 4 zasady", "3 wartości i 5 zasad", "5 wartości i 12 zasad", "4 wartości i 12 zasad"], correct: 3, exp: "Manifest Agile: 4 wartości i 12 zasad." },
+  { id: 'W1_34', lec: 'W1', q: "Które zestawienie poprawnie oddaje wartość z Manifestu Agile?", options: ["Procesy i narzędzia ponad ludzi i interakcje", "Formalne ustalenia ponad współpracę z klientem", "Działające oprogramowanie ponad obszerną dokumentację", "Podążanie za planem ponad reagowanie na zmiany"], correct: 2, exp: "Większą wartość mają elementy po lewej stronie zestawienia." },
+  // === W2: 33 pytań ===
+  { id: 'W2_01', lec: 'W2', q: "Kto jest autorem porównania, że w Scrumie pracę wykonuje się pod lupą, a nie lupą?", options: ["Dave Snowden", "Robert C. Martin", "Dariusz Piwko", "Ron Jeffries"], correct: 3, exp: "To cytat Rona Jeffriesa." },
+  { id: 'W2_02', lec: 'W2', q: "Jaki udział miał Scrum w badaniu VersionOne „State of Agile” (2017) pokazanym na wykładzie?", options: ["10%", "32%", "58%", "68%"], correct: 2, exp: "Scrum 58%, hybryda Scrum/XP 10%, pozostałe podejścia 32%." },
+  { id: 'W2_03', lec: 'W2', q: "Jaki udział w tym samym badaniu miała hybryda Scrum/XP?", options: ["58%", "10%", "32%", "20%"], correct: 1, exp: "Hybryda Scrum/XP miała 10%." },
+  { id: 'W2_04', lec: 'W2', q: "Która definicja Scruma jest zgodna z wykładem 2?", options: ["Szczegółowa metodyka opisująca krok po kroku każde zadanie zespołu", "Zwinna rama postępowania do iteracyjnego rozwiązywania złożonych problemów", "Model kaskadowy z formalnymi fazami i bramkami jakości", "Narzędzie do śledzenia zadań na tablicy zespołu"], correct: 1, exp: "Scrum to agile framework wykorzystujący empiryczną kontrolę procesu." },
+  { id: 'W2_05', lec: 'W2', q: "Z jakiej kontroli procesu korzysta Scrum?", options: ["Empirycznej", "Predykcyjnej", "Hierarchicznej", "Kontraktowej"], correct: 0, exp: "Scrum wykorzystuje empiryczną kontrolę procesu." },
+  { id: 'W2_06', lec: 'W2', q: "Co oznacza, że Scrum jest „zwodniczo prosty”?", options: ["Reguły są bardzo rozbudowane, choć wyglądają na krótkie", "Można go wdrożyć bez żadnych zmian w organizacji", "Rozwiązuje problemy, zanim ktokolwiek je zauważy", "Reguły wyglądają prosto, ale ich stosowanie ma poważne konsekwencje dla firmy"], correct: 3, exp: "Scrum szybko uwidacznia problemy i dysfunkcje." },
+  { id: 'W2_07', lec: 'W2', q: "Jaka konstruktywna reakcja organizacji na ujawnione problemy jest opisana na wykładzie?", options: ["Uznać, że Scrum u nas nie działa, i wrócić do starych metod", "Ukryć je do czasu zakończenia całego projektu", "Zaakceptować je, otwarcie omówić i usprawnić pracę w kolejnej iteracji", "Przekazać je wyłącznie kierownikowi projektu"], correct: 2, exp: "Druga możliwość to chowanie głowy w piasek i obwinianie Scruma." },
+  { id: 'W2_08', lec: 'W2', q: "W nowym układzie „Scrum – zmiana zasad gry” do kogo trafiają oczekiwania interesariuszy?", options: ["Bezpośrednio do programistów od każdego osobno", "Do testerów", "Do Product Ownera", "Do działu wsparcia klienta"], correct: 2, exp: "Product Owner porządkuje oczekiwania i umieszcza je w Backlogu Produktu." },
+  { id: 'W2_09', lec: 'W2', q: "Które role tworzą Zespół Scrumowy?", options: ["Kierownik projektu, Analityk i Deweloperzy", "Product Owner, Scrum Master i Deweloperzy", "Product Owner, Manager i Testerzy", "Scrum Master, Klient i Architekt"], correct: 1, exp: "To trzy role w Zespole Scrumowym." },
+  { id: 'W2_10', lec: 'W2', q: "Kto zarządza Product Backlogiem i ustala priorytety?", options: ["Product Owner", "Scrum Master", "Deweloperzy po głosowaniu", "Interesariusze"], correct: 0, exp: "PO odpowiada za wartość produktu i zarządza Product Backlogiem." },
+  { id: 'W2_11', lec: 'W2', q: "Którą rolę opisano jako „sumienie” procesu?", options: ["Product Owner", "Deweloper", "Interesariusz", "Scrum Master"], correct: 3, exp: "Scrum Master dba o stosowanie Scruma i usuwa przeszkody." },
+  { id: 'W2_12', lec: 'W2', q: "Kim są Deweloperzy w Scrumie?", options: ["Wyłącznie programistami piszącymi kod", "Osobami ustalającymi priorytety biznesowe", "Kierownikami rozdzielającymi zadania", "Osobami o różnych kompetencjach, które wspólnie tworzą przyrost"], correct: 3, exp: "Deweloper to nie tylko programista." },
+  { id: 'W2_13', lec: 'W2', q: "Które wydarzenie jest kontenerem dla wszystkich pozostałych?", options: ["Planowanie Sprintu", "Przegląd Sprintu", "Sprint", "Daily Scrum"], correct: 2, exp: "Sprint ma stałą długość i obejmuje pozostałe wydarzenia." },
+  { id: 'W2_14', lec: 'W2', q: "Ile maksymalnie trwa Planowanie przy miesięcznym Sprincie?", options: ["4 godziny", "8 godzin", "3 godziny", "15 minut"], correct: 1, exp: "Sprint Planning: do 8 h." },
+  { id: 'W2_15', lec: 'W2', q: "Ile maksymalnie trwa Przegląd Sprintu przy miesięcznym Sprincie?", options: ["4 godziny", "8 godzin", "3 godziny", "1 godzinę"], correct: 0, exp: "Sprint Review: do 4 h." },
+  { id: 'W2_16', lec: 'W2', q: "Kto na Daily Scrum sprawdza postęp w kierunku Celu Sprintu i dostosowuje plan?", options: ["Deweloperzy", "Interesariusze", "Zarząd firmy", "Klienci"], correct: 0, exp: "Daily Scrum to spotkanie Deweloperów, trwa 15 minut." },
+  { id: 'W2_17', lec: 'W2', q: "Co dzieje się podczas Sprint Review?", options: ["Ustalanie Celu Sprintu i wybór elementów na Sprint", "Codzienna synchronizacja planu pracy Deweloperów", "Ocena indywidualnej wydajności członków zespołu", "Inspekcja przyrostu z interesariuszami i aktualizacja Product Backlogu"], correct: 3, exp: "Przegląd dotyczy rezultatu pracy." },
+  { id: 'W2_18', lec: 'W2', q: "Jakie jest zobowiązanie Product Backlogu?", options: ["Cel Sprintu", "Definicja Ukończenia", "Cel Produktu", "Plan Sprintu"], correct: 2, exp: "Product Backlog → Cel Produktu." },
+  { id: 'W2_19', lec: 'W2', q: "Jakie jest zobowiązanie Sprint Backlogu?", options: ["Cel Produktu", "Cel Sprintu", "Definicja Ukończenia", "Velocity"], correct: 1, exp: "Sprint Backlog → Cel Sprintu." },
+  { id: 'W2_20', lec: 'W2', q: "Jakie jest zobowiązanie Przyrostu?", options: ["Cel Sprintu", "Definicja Ukończenia", "Cel Produktu", "Kryteria wejścia do Sprintu"], correct: 1, exp: "Increment → Definicja Ukończenia." },
+  { id: 'W2_21', lec: 'W2', q: "Do kogo należy Sprint Backlog?", options: ["Do Deweloperów", "Do Product Ownera", "Do Scrum Mastera", "Do interesariuszy"], correct: 0, exp: "Sprint Backlog należy do Deweloperów i jest aktualizowany na bieżąco." },
+  { id: 'W2_22', lec: 'W2', q: "Z czego składa się Sprint Backlog?", options: ["Z samej listy błędów zgłoszonych przez klienta", "Z wizji produktu i planu wydań na rok", "Z protokołów z Retrospektyw", "Z Celu Sprintu, wybranych elementów i planu ich dostarczenia"], correct: 3, exp: "To trzy składowe Sprint Backlogu." },
+  { id: 'W2_23', lec: 'W2', q: "Ile przyrostów może powstać w jednym Sprincie?", options: ["Zawsze dokładnie jeden", "Żaden, dopiero po kilku Sprintach", "Może powstać kilka przyrostów", "Tyle, ilu jest interesariuszy"], correct: 2, exp: "Slajd o artefaktach: w Sprincie może powstać kilka przyrostów." },
+  { id: 'W2_24', lec: 'W2', q: "Co jest jedynym źródłem pracy dla zespołu?", options: ["Skrzynka mailowa managera", "Zgłoszenia zbierane od każdego użytkownika", "Product Backlog", "Harmonogram kierownika projektu"], correct: 2, exp: "Product Backlog to uporządkowana lista i jedyne źródło pracy." },
+  { id: 'W2_25', lec: 'W2', q: "Jakie są trzy filary empirycznej kontroli procesu?", options: ["Planowanie, realizacja i kontrola", "Przejrzystość, inspekcja i adaptacja", "Zaangażowanie, odwaga i szacunek", "Analiza, projekt i wdrożenie"], correct: 1, exp: "Trzy filary empiryzmu." },
+  { id: 'W2_26', lec: 'W2', q: "Skąd według empiryzmu pochodzi wiedza?", options: ["Z doświadczenia, a decyzje opiera się na obserwacji", "Z kompletnej dokumentacji spisanej przed projektem", "Z decyzji kierownictwa podjętych z góry", "Wyłącznie z analizy teoretycznej przed startem"], correct: 0, exp: "Scrum opiera się na empiryzmie." },
+  { id: 'W2_27', lec: 'W2', q: "Co umożliwia przejrzystość?", options: ["Pominięcie wydarzeń", "Stałość wymagań", "Podział na działy", "Inspekcję"], correct: 3, exp: "Przejrzystość umożliwia inspekcję." },
+  { id: 'W2_28', lec: 'W2', q: "Czym jest inspekcja bez adaptacji?", options: ["Jest wystarczająca", "Jest najtańszą formą Scruma", "Jest zadaniem wyłącznie dla audytora", "Jest bezcelowa"], correct: 3, exp: "Wydarzenia Scruma mają prowadzić do zmian." },
+  { id: 'W2_29', lec: 'W2', q: "Kiedy należy dokonać adaptacji?", options: ["Dopiero po zakończeniu całego projektu", "Raz w roku podczas przeglądu firmy", "Jak najszybciej po wykryciu niedopuszczalnego odchylenia", "Tylko gdy zażąda tego klient na piśmie"], correct: 2, exp: "Szybka korekta ogranicza dalsze odchylenia." },
+  { id: 'W2_30', lec: 'W2', q: "Co utrudnia adaptację?", options: ["Zbyt duża przejrzystość artefaktów", "Brak uprawnień lub umiejętności samozarządzania", "Częste wykonywanie inspekcji", "Krótkie cykle pracy"], correct: 1, exp: "Tak mówi slajd o adaptacji." },
+  { id: 'W2_31', lec: 'W2', q: "Które zestawienie zawiera pięć wartości Scruma?", options: ["Zaangażowanie, skupienie, otwartość, szacunek, odwaga", "Zaangażowanie, kontrola, otwartość, hierarchia, odwaga", "Przejrzystość, inspekcja, adaptacja, szacunek, plan", "Skupienie, rywalizacja, jawność, dyscyplina, szybkość"], correct: 0, exp: "Pięć wartości według Scrum Guide 2020." },
+  { id: 'W2_32', lec: 'W2', q: "Która wartość Scruma oznacza jawność co do wykonywanej pracy i trudności?", options: ["Otwartość", "Skupienie", "Odwaga", "Szacunek"], correct: 0, exp: "Otwartość to jawność co do pracy i problemów." },
+  { id: 'W2_33', lec: 'W2', q: "Która wartość oznacza robienie tego, co słuszne, i mierzenie się z trudnymi problemami?", options: ["Zaangażowanie", "Skupienie", "Otwartość", "Odwaga"], correct: 3, exp: "To definicja odwagi." },
+  // === W3: 31 pytań ===
+  { id: 'W3_01', lec: 'W3', q: "Do czego służy Scrum według prostej definicji z wykładu 3?", options: ["Do automatycznego rozwiązywania problemów", "Do ukrywania niedoskonałości zespołu", "Do zastępowania pracy programistów", "Do znajdowania problemów"], correct: 3, exp: "Scrum ujawnia problemy, ale sam ich nie rozwiązuje." },
+  { id: 'W3_02', lec: 'W3', q: "Co oznacza sytuacja, w której Scrum nie ujawnia żadnych problemów?", options: ["Że zespół osiągnął pełną doskonałość", "Że można zrezygnować z Retrospektywy", "Że jest stosowany źle", "Że Sprinty są zbyt krótkie"], correct: 2, exp: "Wykład: jeśli Scrum nie ujawnia problemów, to robisz go źle." },
+  { id: 'W3_03', lec: 'W3', q: "Która pozycja jest w Scrum Guide aktywnością, a nie wydarzeniem?", options: ["Retrospektywa", "Porządkowanie Backlogu Produktu", "Codzienny Scrum", "Przegląd Sprintu"], correct: 1, exp: "Zespół często wykonuje PBR ad hoc, w dogodnym momencie." },
+  { id: 'W3_04', lec: 'W3', q: "Jaka jest maksymalna długość Sprintu i najczęstszy wybór?", options: ["2 miesiące, najczęściej 1 miesiąc", "1 miesiąc, najczęściej 2 tygodnie", "1 tydzień, najczęściej 3 dni", "3 miesiące, najczęściej 6 tygodni"], correct: 1, exp: "Tabela spotkań: Sprint do 1 miesiąca, najczęściej 2 tygodnie." },
+  { id: 'W3_05', lec: 'W3', q: "Ile maksymalnie trwa Planowanie dla Sprintu dwutygodniowego (2 h na tydzień)?", options: ["4 godziny", "2 godziny", "8 godzin", "1,5 godziny"], correct: 0, exp: "2 tygodnie × 2 h = 4 h." },
+  { id: 'W3_06', lec: 'W3', q: "Ile maksymalnie trwa Przegląd dla Sprintu dwutygodniowego (1 h na tydzień)?", options: ["1 godzinę", "4 godziny", "3 godziny", "2 godziny"], correct: 3, exp: "2 tygodnie × 1 h = 2 h." },
+  { id: 'W3_07', lec: 'W3', q: "Ile maksymalnie trwa Retrospektywa dla Sprintu dwutygodniowego (45 min na tydzień)?", options: ["45 minut", "3 godziny", "1,5 godziny", "2 godziny"], correct: 2, exp: "2 tygodnie × 45 min = 90 min." },
+  { id: 'W3_08', lec: 'W3', q: "Ile maksymalnie trwa Codzienny Scrum?", options: ["30 minut", "45 minut", "15 minut", "60 minut"], correct: 2, exp: "Daily Scrum trwa do 15 minut." },
+  { id: 'W3_09', lec: 'W3', q: "Ile czasu Sprintu zwykle zajmuje Porządkowanie Backlogu Produktu?", options: ["Do 25%", "Do 10%", "Do 50%", "Dokładnie 1%"], correct: 1, exp: "PBR to zwykle do 10% czasu Sprintu." },
+  { id: 'W3_10', lec: 'W3', q: "Co Scrum mówi o spotkaniach?", options: ["Co należy na nich osiągnąć, a nie jak je prowadzić", "Dokładny scenariusz prowadzenia każdego z nich", "Jakich narzędzi trzeba używać na każdym z nich", "Że mają być prowadzone wyłącznie przez Product Ownera"], correct: 0, exp: "Sposób prowadzenia zespół dobiera sam." },
+  { id: 'W3_11', lec: 'W3', q: "Co oznacza, że spotkania scrumowe są nudne?", options: ["Że zespół pracuje wzorowo", "Że Sprint jest zbyt krótki", "Że Scrum tak je zaprojektował", "Że są prowadzone źle"], correct: 3, exp: "Dobrze prowadzone wydarzenia pozwalają na efektywną współpracę." },
+  { id: 'W3_12', lec: 'W3', q: "Która cecha jest zaletą krótszego Sprintu?", options: ["Więcej czasu na złożone zagadnienia", "Planowanie na wiele miesięcy do przodu", "Rzadsze Przeglądy z interesariuszami", "Szybsza informacja zwrotna"], correct: 3, exp: "Krótszy Sprint ułatwia też reagowanie na zmiany." },
+  { id: 'W3_13', lec: 'W3', q: "Która cecha jest zaletą dłuższego Sprintu?", options: ["Szybsza informacja zwrotna", "Łatwiejsze reagowanie na zmiany", "Więcej czasu na złożone zagadnienia", "Planowanie tylko na kilka dni do przodu"], correct: 2, exp: "W tydzień nie zawsze da się dostarczyć działający produkt." },
+  { id: 'W3_14', lec: 'W3', q: "Między kim Sprint jest umową?", options: ["Między Scrum Masterem a zarządem", "Między Product Ownerem a zespołem deweloperskim", "Między klientem a działem sprzedaży", "Między testerami a programistami"], correct: 1, exp: "Sprint to umowa między PO a zespołem." },
+  { id: 'W3_15', lec: 'W3', q: "Jakie trzy części ma Sprint porównany do biegu (start, bieg, meta)?", options: ["Planowanie, Codzienny Scrum, Przegląd Sprintu", "Przegląd, Retrospektywa, Planowanie", "Analiza, Implementacja, Wdrożenie", "Refinement, Planowanie, Retrospektywa"], correct: 0, exp: "Start to Planowanie, bieg to Daily, meta to Przegląd." },
+  { id: 'W3_16', lec: 'W3', q: "Co zespół definiuje podczas Planowania Sprintu?", options: ["Cel, zakres i sposób działania w Sprincie", "Budżet, umowę i plan urlopów na rok", "Strategię marketingową i cennik produktu", "Oceny pracownicze i premie"], correct: 0, exp: "Planowanie określa, co zespół chce osiągnąć w iteracji." },
+  { id: 'W3_17', lec: 'W3', q: "Kto w Planowaniu decyduje, ile zespół jest w stanie zrobić i jak to zrobi?", options: ["Product Owner", "Scrum Master", "Kierownik projektu", "Sam zespół"], correct: 3, exp: "Zespół odpowiada za Przyrost, więc sam o tym decyduje." },
+  { id: 'W3_18', lec: 'W3', q: "Kiedy Planowanie można uznać za udane?", options: ["Gdy trwało pełny maksymalny czas", "Gdy wszystkie zadania przypisano do osób na miesiąc", "Gdy zespół wie, co i jak chce zrobić", "Gdy cały Backlog Produktu ma wycenę"], correct: 2, exp: "Sukces to odpowiedź na pytania „co” i „jak”." },
+  { id: 'W3_19', lec: 'W3', q: "Jaka jest kolejność kroków prostego planu dla początkującego zespołu?", options: ["Oszacuj → Zrozum → Zaprojektuj i podziel", "Zrozum → Zaprojektuj i podziel → Oszacuj", "Zaprojektuj i podziel → Oszacuj → Zrozum", "Zrozum → Oszacuj → Wdróż"], correct: 1, exp: "Najpierw zrozumienie, potem design i podział, na końcu wycena." },
+  { id: 'W3_20', lec: 'W3', q: "Z kim zespół omawia elementy w kroku „Zrozum”?", options: ["Wyłącznie ze Scrum Masterem", "Z PO i ekspertami", "Tylko z działem HR", "Z nikim, czyta samą dokumentację"], correct: 1, exp: "Chodzi o zrozumienie, co jest do zrobienia." },
+  { id: 'W3_21', lec: 'W3', q: "Co jest efektem Planowania?", options: ["Backlog Sprintu", "Backlog Produktu w wersji końcowej", "Definicja Ukończenia od zera", "Raport z Retrospektywy"], correct: 0, exp: "Sprint Backlog to elementy wybrane do realizacji w Sprincie." },
+  { id: 'W3_22', lec: 'W3', q: "Jaki jest sens Celu Sprintu?", options: ["To lista wszystkich zadań technicznych z przypisaniem osób", "To liczba godzin, które każdy musi przepracować", "To zbiór wielu niezależnych celów dla każdej osoby", "To jeden cel nadający sens pracy i łączący ją z wizją Produktu"], correct: 3, exp: "Zespół ustala jeden Cel Sprintu." },
+  { id: 'W3_23', lec: 'W3', q: "Które trzy pytania porządkują efekt Planowania?", options: ["Kto? Gdzie? Kiedy?", "Ile? Za ile? Na kiedy?", "Dlaczego? Co? Jak?", "Skąd? Dokąd? Którędy?"], correct: 2, exp: "Dlaczego = Cel Sprintu, Co = elementy, Jak = sposób wykonania." },
+  { id: 'W3_24', lec: 'W3', q: "Czemu w Planowaniu odpowiada pytanie „Dlaczego?”", options: ["Wybranym elementom Backlogu", "Sposobowi wykonania", "Celowi Sprintu", "Definicji Ukończenia"], correct: 2, exp: "„Dlaczego?” to Cel Sprintu." },
+  { id: 'W3_25', lec: 'W3', q: "Które pytanie należy do klasycznych trzech pytań Daily?", options: ["Ile godzin przepracowałem w tym miesiącu?", "Czy widzę przeszkody utrudniające osiągnięcie celu?", "Kto z zespołu zawinił przy ostatnim błędzie?", "Jaki budżet pozostał w projekcie?"], correct: 1, exp: "Trzy pytania: co zrobiłem wczoraj, co zrobię dziś, czy widzę przeszkody." },
+  { id: 'W3_26', lec: 'W3', q: "Co Scrum Guide 2020 mówi o trzech pytaniach Daily?", options: ["Nie są wymagane, liczy się sprawdzenie postępu ku Celowi Sprintu", "Są obowiązkowe i trzeba zachować ich kolejność", "Zastąpiono je pięcioma obowiązkowymi pytaniami", "Zadaje je wyłącznie Product Owner"], correct: 0, exp: "Format spotkania jest dowolny." },
+  { id: 'W3_27', lec: 'W3', q: "Po co porządkuje się Backlog Produktu?", options: ["Aby zamknąć listę wymagań na stałe", "Aby rozliczyć czas pracy członków zespołu", "Aby zastąpić Przegląd Sprintu", "Aby przygotować kolejne Sprinty i uniknąć zaskoczeń na Planowaniu"], correct: 3, exp: "PBR przygotowuje zespół do przyszłych Sprintów." },
+  { id: 'W3_28', lec: 'W3', q: "Jaki jest cel Przeglądu Sprintu?", options: ["Ocena sposobu pracy i relacji w zespole", "Podział elementów na zadania techniczne", "Codzienna synchronizacja pracy", "Inspekcja rezultatu Sprintu i adaptacja dalszych planów produktu"], correct: 3, exp: "Sposób pracy omawia się na Retrospektywie." },
+  { id: 'W3_29', lec: 'W3', q: "Względem czego ocenia się na Przeglądzie, co zostało ukończone?", options: ["Liczby przepracowanych godzin", "Liczby commitów", "Definicji Ukończenia (DoD)", "Opinii autora kodu"], correct: 2, exp: "Ukończone jest to, co spełnia DoD." },
+  { id: 'W3_30', lec: 'W3', q: "Czym powinien być dobry Przegląd Sprintu?", options: ["Samym pokazem demo bez dyskusji", "Rozmową zespołu, PO i interesariuszy o produkcie", "Zamkniętym spotkaniem Scrum Mastera z zarządem", "Raportem wysyłanym mailem"], correct: 1, exp: "To okazja do zebrania informacji zwrotnej." },
+  { id: 'W3_31', lec: 'W3', q: "Kto na zakończenie Przeglądu decyduje o dalszych krokach zespołu?", options: ["Product Owner", "Scrum Master", "Najstarszy stażem deweloper", "Interesariusz z największym budżetem"], correct: 0, exp: "Tak wskazuje slajd o Przeglądzie Sprintu." },
+
+  // === W4: 32 pytania (8×A, 8×B, 8×C, 8×D) ===
+  { id: 'W4_01', lec: 'W4', q: 'Jakie główne pytanie zadaje zespół podczas Retrospektywy Sprintu?', options: ['Co zbudowaliśmy?', 'Dlaczego klient zmienił wymagania?', 'Jak pracowaliśmy?', 'Ile godzin zajmie kolejny Sprint?'], correct: 2, exp: 'Przegląd Sprintu pyta „co zbudowaliśmy?”, Retrospektywa „jak pracowaliśmy?”, a Planowanie „co i jak dalej?”.' },
+  { id: 'W4_02', lec: 'W4', q: 'Ile maksymalnie trwa Retrospektywa przy miesięcznym Sprincie?', options: ['3 godziny', '1 godzinę', '4 godziny', '8 godzin'], correct: 0, exp: 'Przy miesięcznym Sprincie Retrospektywa trwa maksymalnie 3 godziny, a przy krótszych Sprintach odpowiednio krócej.' },
+  { id: 'W4_03', lec: 'W4', q: 'Z której zasady Manifestu Agile wywodzi się Retrospektywa?', options: ['Z zasady pierwszej', 'Z zasady piątej', 'Z zasady ósmej', 'Z zasady dwunastej (ostatniej)'], correct: 3, exp: 'Dwunasta zasada Manifestu Agile mówi o regularnym analizowaniu wydajności i dostrajaniu sposobu pracy zespołu.' },
+  { id: 'W4_04', lec: 'W4', q: 'Które wydarzenie Scruma odpowiada na pytanie „co zbudowaliśmy?”?', options: ['Planowanie Sprintu', 'Przegląd Sprintu (Sprint Review)', 'Codzienny Scrum', 'Retrospektywa'], correct: 1, exp: 'Przegląd Sprintu skupia się na produkcie (Przyroście) — czyli na tym, co zostało zbudowane.' },
+  { id: 'W4_05', lec: 'W4', q: 'Kto najczęściej prowadzi Retrospektywę Sprintu?', options: ['Product Owner', 'Scrum Master', 'Przedstawiciel klienta', 'Najstarszy stażem programista'], correct: 1, exp: 'Spotkanie Retrospektywy zwykle prowadzi (facylituje) Scrum Master.' },
+  { id: 'W4_06', lec: 'W4', q: 'Jaką kolejność kroków ma cykl wynikający z 12. zasady Manifestu Agile?', options: ['Dostosuj → Zaplanuj → Zamknij', 'Testuj → Wdróż → Retrospektuj', 'Buduj → Sprzedaj → Popraw', 'Analizuj → Dostosuj → Sprawdź w kolejnym Sprincie'], correct: 3, exp: 'Na wykładzie cykl ciągłego doskonalenia zapisano jako: Analizuj → Dostosuj → Sprawdź w kolejnym Sprincie.' },
+  { id: 'W4_07', lec: 'W4', q: 'Co wchodzi w skład podstawowego szablonu Retrospektywy z wykładu 4?', options: ['Co poszło dobrze? Co poszło źle? Co poprawimy?', 'Kto zawinił? Ile to kosztowało? Kto naprawi?', 'Wizja produktu, budowa harmonogramu i budżet', 'Lista błędów produkcyjnych i wycena Story Points'], correct: 0, exp: 'Podstawowy szablon obejmuje trzy obszary: Co poszło dobrze?, Co poszło źle? oraz Co poprawimy? (wnioski i działania).' },
+  { id: 'W4_08', lec: 'W4', q: 'Dlaczego warto rozszerzać i urozmaicać szablon Retrospektyw?', options: ['Żeby spotkanie zawsze trwało pełne 3 godziny', 'Żeby zastąpić Planowanie Sprintu', 'Aby retrospektywy nie wyglądały za każdym razem tak samo', 'Aby wykluczyć z rozmowy osoby nietechniczne'], correct: 2, exp: 'Urozmaicanie formatu zapobiega rutynie i pozwala lepiej wydobywać obszary do poprawy.' },
+  { id: 'W4_09', lec: 'W4', q: 'Który etap jest PIERWSZY w 5-etapowym przebiegu Retrospektywy (E. Derby, D. Larsen „Agile Retrospectives”)?', options: ['Przygotowanie sceny', 'Zebranie danych', 'Wygenerowanie spostrzeżeń', 'Zamknięcie'], correct: 0, exp: 'Kolejność: 1. Przygotowanie sceny, 2. Zebranie danych, 3. Wygenerowanie spostrzeżeń, 4. Decyzja, co robić, 5. Zamknięcie.' },
+  { id: 'W4_10', lec: 'W4', q: 'Czym przykładowo jest etap „Zebranie danych” podczas Retrospektywy?', options: ['Podsumowaniem spotkania i podziękowaniami', 'Wyznaczeniem osoby odpowiedzialnej za budżet', 'Analizą np. metryk błędów lub stabilności', 'Przygotowaniem prezentacji dla zarządu'], correct: 2, exp: 'Zebranie danych (krok 2) opiera się na faktach, takich jak metryki błędów czy stabilności z zakończonego Sprintu.' },
+  { id: 'W4_11', lec: 'W4', q: 'Który krok w przebiegu Derby i Larsen następuje bezpośrednio po „Zebraniu danych”?', options: ['Zamknięcie', 'Wygenerowanie spostrzeżeń', 'Przygotowanie sceny', 'Decyzja, co robić'], correct: 1, exp: 'Po zebraniu danych (krok 2) zespół generuje spostrzeżenia (krok 3): co zmienić, co zostawić, co zacząć.' },
+  { id: 'W4_12', lec: 'W4', q: 'Co powstaje w kroku 4 Retrospektywy („Decyzja, co robić”)?', options: ['Nowa wersja umowy z klientem', 'Lista osób do przeniesienia do innego projektu', 'Wykres Velocity z ostatnich 10 lat', 'Plan wdrożenia wniosków z kroku 3'], correct: 3, exp: 'W kroku 4 zespół przekłada spostrzeżenia z kroku 3 na konkretny plan wdrożenia działań naprawczych.' },
+  { id: 'W4_13', lec: 'W4', q: 'Gdzie mogą trafić wnioski (zadania usprawniające) wypracowane podczas Retrospektywy?', options: ['Wyłącznie do prywatnego notatnika Scrum Mastera', 'Wyłącznie do archiwum HR', 'Bezpośrednio do kosza po zamknięciu spotkania', 'Do Backlogu Produktu'], correct: 3, exp: 'Zgodnie ze slajdem W4 wnioski z Retrospektywy mogą trafić do Backlogu Produktu.' },
+  { id: 'W4_14', lec: 'W4', q: 'Co oznacza, że facylitator jest neutralny wobec omawianych tematów?', options: ['Nie narzuca własnych rozwiązań merytorycznych i usprawnia komunikację w grupie', 'Nie słucha uczestników i tylko pilnuje czasu', 'Zawsze przyznaje rację Product Ownerowi', 'Podejmuje samodzielnie decyzje architektoniczne'], correct: 0, exp: 'Facylitator usprawnia komunikację, pozostaje neutralny wobec treści, obserwuje relacje i język oraz pomaga przejść przez zmiany.' },
+  { id: 'W4_15', lec: 'W4', q: 'Co jeszcze dostrzega dobry facylitator podczas pracy z zespołem?', options: ['Wyłącznie liczbę commitów w repozytorium', 'Tylko deklaracje zapisane w mailach', 'Faktyczne, a nie tylko deklarowane intencje uczestników', 'Wyłącznie koszty licencji narzędzi'], correct: 2, exp: 'Facylitator przygląda się relacjom i językowi w grupie oraz zauważa faktyczne, a nie tylko deklarowane intencje.' },
+  { id: 'W4_16', lec: 'W4', q: 'Co oznacza skrót LLL wśród metod facylitacji?', options: ['Lean, Learn, Launch', 'Like, Doesn’t Like, Would Like', 'List, Limit, Lock', 'Lead, Listen, Link'], correct: 1, exp: 'LLL to angielskie określenia kategorii: Like (lubię), Doesn’t Like (nie lubię), Would Like (chciałbym).' },
+  { id: 'W4_17', lec: 'W4', q: 'Z jakich czterech elementów składa się metoda facylitacji KALM?', options: ['Know, Ask, Lead, Measure', 'Keep, Add, Less, More', 'Keep, Avoid, Limit, Merge', 'Kickoff, Align, Learn, Move'], correct: 1, exp: 'KALM oznacza: Keep (zostaw), Add (dodaj), Less (mniej), More (więcej).' },
+  { id: 'W4_18', lec: 'W4', q: 'Która trójka pojęć jest jedną z metod facylitacji wymienionych obok Start, Stop, Continue?', options: ['Plan, Build, Deploy', 'Alpha, Beta, Release', 'Fast, Cheap, Good', 'Add, Keep, Remove'], correct: 3, exp: 'Na slajdzie W4 wymieniono: LLL, Add/Keep/Remove, Start/Stop/Continue oraz KALM.' },
+  { id: 'W4_19', lec: 'W4', q: 'Do kogo często porównuje się rolę Scrum Mastera?', options: ['Do księgowego projektu', 'Do głównego architekta bazy danych', 'Do trenera sportowego (Agile Coach)', 'Do dyrektora sprzedaży'], correct: 2, exp: 'Scrum Mastera porównuje się do trenera sportowego (Agile Coach): obserwuje, edukuje, pyta i wspiera zespół.' },
+  { id: 'W4_20', lec: 'W4', q: 'Które z poniższych działań NALEŻY do zadań Scrum Mastera?', options: ['Usuwanie przeszkód, budowanie bezpiecznego środowiska i facylitacja współpracy', 'Samodzielne ustalanie kolejności funkcji biznesowych zamiast PO', 'Rozdzielanie konkretnych ticketów jak kierownik tradycyjnego projektu', 'Ocenianie pracowników pod kątem premii rocznej'], correct: 0, exp: 'Scrum Master m.in. obserwuje, edukuje, facylituje współpracę, buduje bezpieczne środowisko, usuwa przeszkody i pracuje z PO.' },
+  { id: 'W4_21', lec: 'W4', q: 'Co oznacza, że Scrum Master „dba o praktyki inżynierskie” i „kwestionuje”?', options: ['Samodzielnie pisze cały kod w zastępstwie zespołu', 'Zabiera zespołowi dostęp do środowiska testowego', 'Przypomina o dobrych praktykach i zachęca do refleksji oraz uczenia się', 'Ustala cenę sprzedaży produktu dla klienta'], correct: 2, exp: 'Do zadań SM należy m.in. dbanie o praktyki inżynierskie, przypominanie i kwestionowanie status quo oraz uczenie się.' },
+  { id: 'W4_22', lec: 'W4', q: 'Za co odpowiada Zespół deweloperski w Scrumie?', options: ['Za ustalanie strategii marketingowej firmy', 'Za dostarczenie Przyrostu Produktu zgodnie z Celem Sprintu', 'Za wyłączne reprezentowanie budżetu klienta', 'Za prowadzenie rekrutacji w dziale HR'], correct: 1, exp: 'Zespół deweloperski odpowiada za dostarczenie Przyrostu Produktu zgodnego z Celem Sprintu.' },
+  { id: 'W4_23', lec: 'W4', q: 'Co oznacza cecha interdyscyplinarności (cross-functional) zespołu deweloperskiego?', options: ['Każdy członek pracuje w innym budynku i innej strefie czasowej', 'W zespole pracują wyłącznie programiści backendowi', 'Zespół jest wymieniany na nowy po każdym Sprincie', 'Zespół składa się z różnych specjalistów (np. programista, tester, UX/UI, DevOps)'], correct: 3, exp: 'Zespół interdyscyplinarny łączy wszystkie potrzebne kompetencje, by samodzielnie dostarczyć Przyrost.' },
+  { id: 'W4_24', lec: 'W4', q: 'Dlaczego w Scrumie każdy w zespole deweloperskim ma tę samą rolę — członka zespołu?', options: ['Aby unikać podejścia „ja skończyłem, to tester nie zdążył”', 'Ponieważ testerzy nie biorą udziału w Sprincie', 'Aby obniżyć wynagrodzenia specjalistów', 'Ponieważ zabronione jest dzielenie się zadaniami'], correct: 0, exp: 'Wspólna odpowiedzialność zespołu eliminuje zrzucanie winy między specjalizacjami przy Przeglądzie Sprintu.' },
+  { id: 'W4_25', lec: 'W4', q: 'Jakie są idealne warunki pracy i komunikacji zespołu deweloperskiego według W4?', options: ['Wyłącznie wymiana długich raportów PDF raz w tygodniu', 'Komunikacja wyłącznie przez pośrednika działu IT', 'Indywidualna praca zdalna bez spotkań głosowych', 'Praca i komunikacja w jednym miejscu (pokoju)'], correct: 3, exp: 'W idealnych warunkach zespół pracuje i komunikuje się w jednym miejscu (pokoju), co przyspiesza wymianę informacji.' },
+  { id: 'W4_26', lec: 'W4', q: 'Ile osób w tradycyjnej regule z wykładu liczy zespół deweloperski?', options: ['12 ± 4 osób', '6 ± 3 osób (od 3 do 9)', '15 ± 5 osób', 'Dokładnie 2 osoby'], correct: 1, exp: 'Slajd W4 podaje klasyczną regułę wielkości zespołu 6 ± 3 oraz zastrzeżenie ze Scrum Guide 2020.' },
+  { id: 'W4_27', lec: 'W4', q: 'Jaka jest zalecana liczebność całego Scrum Teamu według Scrum Guide 2020?', options: ['Zwykle 10 osób lub mniej', 'Od 15 do 25 osób', 'Dokładnie 12 programistów plus 3 menedżerów', 'Brak jakiegokolwiek zalecenia'], correct: 0, exp: 'Scrum Guide 2020 wskazuje, że cały Scrum Team liczy zwykle 10 osób lub mniej.' },
+  { id: 'W4_28', lec: 'W4', q: 'Która z poniższych zasad zespołu deweloperskiego z wykładu 4 jest FAŁSZYWA?', options: ['Każdy zespół ma jednego Product Ownera', 'Każdy zespół ma tylko jeden Backlog Produktu', 'Każda osoba należy jednocześnie do co najmniej dwóch zespołów', 'Każda osoba należy tylko do jednego zespołu'], correct: 2, exp: 'Trzy zasady z W4: jeden Product Owner, jeden Backlog Produktu i każda osoba należy tylko do jednego zespołu.' },
+  { id: 'W4_29', lec: 'W4', q: 'Co jest najważniejszym zadaniem Product Ownera (PO)?', options: ['Maksymalizowanie wartości produktu', 'Prowadzenie codziennych spotkań zespołu zamiast deweloperów', 'Pisanie testów obciążeniowych', 'Udzielanie urlopów i rozliczanie delegacji'], correct: 0, exp: 'PO maksymalizuje wartość produktu — każdy Sprint to inwestycja, która powinna się zwrócić.' },
+  { id: 'W4_30', lec: 'W4', q: 'Kto może pełnić rolę Product Ownera?', options: ['Wyłącznie administrator serwera bazy danych', 'Wyłącznie zewnętrzny audytor finansowy', 'Przedstawiciel klienta lub osoba z perspektywą biznesową (np. Product Manager)', 'Wyłącznie praktykant bez wiedzy o produkcie'], correct: 2, exp: 'PO powinien mieć wizję produktu i wiedzę biznesową — np. przedstawiciel klienta albo Product Manager.' },
+  { id: 'W4_31', lec: 'W4', q: 'Za który artefakt i jego uporządkowanie odpowiada Product Owner?', options: ['Za repozytorium konfiguracji serwera produkcyjnego', 'Za aktualny i uporządkowany Backlog Produktu', 'Za prywatny kalendarz Scrum Mastera', 'Za listę obecności na zajęciach'], correct: 1, exp: 'PO odpowiada za aktualny i uporządkowany według wartości biznesowej Backlog Produktu.' },
+  { id: 'W4_32', lec: 'W4', q: 'Jak często odbywa się Codzienny Scrum (Daily Scrum) na diagramie przebiegu pracy z W4?', options: ['Raz na tydzień', 'Dwa razy dziennie', 'Raz na zakończenie Sprintu', 'Co 24 godziny'], correct: 3, exp: 'Codzienny Scrum odbywa się w trakcie Sprintu co 24 h, wspierając synchronizację pracy zespołu.' },
+  { id: 'W4_33', lec: 'W4', q: "Skąd według przebiegu Derby i Larsen można wziąć tematy na etapie „Przygotowanie sceny”?", options: ["Wyłącznie z umowy z klientem", "Z raportu działu HR", "Z listy płac zespołu", "Np. od Product Ownera"], correct: 3, exp: "Slajd: przygotowanie sceny to wybór tematów, np. od PO." },
+  { id: 'W4_34', lec: 'W4', q: "Na czym polega ostatni etap Retrospektywy, „Zamknięcie”?", options: ["Na zebraniu metryk błędów", "Na wyborze tematów rozmowy", "Na podsumowaniu spotkania", "Na wycenie zadań w Story Points"], correct: 2, exp: "Etap 5 to podsumowanie spotkania." },
+  { id: 'W4_35', lec: 'W4', q: "Kto oprócz Scrum Mastera często bywa facylitatorem?", options: ["Zawsze Product Owner", "Ktoś spoza zespołu", "Najbardziej doświadczony programista", "Klient płacący za produkt"], correct: 1, exp: "Facylitatorem jest często SM lub osoba spoza zespołu." },
+  { id: 'W4_36', lec: 'W4', q: "Kto analizuje zakończony Sprint na Retrospektywie?", options: ["Tylko Scrum Master", "Cały zespół", "Tylko Product Owner", "Wyłącznie testerzy"], correct: 1, exp: "Cały zespół szuka usprawnień na kolejny Sprint." },
+
+  // === SF (Starfish): 12 pytań (3×A, 3×B, 3×C, 3×D) ===
+  { id: 'SF_01', lec: 'SF', q: 'Do jakiego typu narzędzi należy metoda Starfish?', options: ['Do narzędzi ciągłej integracji kodu', 'Do wizualnych technik retrospekcji', 'Do metodologii estymacji czasu w godzinach', 'Do schematów baz danych'], correct: 1, exp: 'Metoda Starfish to wizualna technika retrospekcji pomagająca analizować i usprawniać sposób pracy.' },
+  { id: 'SF_02', lec: 'SF', q: 'W jakich zespołach najczęściej stosuje się metodę Starfish?', options: ['Wyłącznie w zespołach księgowych', 'Wyłącznie w projektach budowlanych', 'Wyłącznie przy tworzeniu sprzętu AGD', 'W zespołach Agile, Scrum lub Kanban'], correct: 3, exp: 'Opis metody wskazuje zespoły Agile, Scrum lub Kanban jako główne środowisko jej stosowania.' },
+  { id: 'SF_03', lec: 'SF', q: 'Z ilu kategorii (obszarów) składa się tablica retrospekcji w metodzie Starfish?', options: ['Z pięciu (kształt rozgwiazdy)', 'Z trzech (jak Start, Stop, Continue)', 'Z czterech (jak KALM)', 'Z siedmiu'], correct: 0, exp: 'Nazwa Starfish Method pochodzi od pięciu kategorii przypominających kształt rozgwiazdy.' },
+  { id: 'SF_04', lec: 'SF', q: 'Na które pytanie odpowiada obszar „Start (Rozpocząć)”?', options: ['Co robimy dobrze i nie powinniśmy zmieniać?', 'Które spotkania skrócić o połowę?', 'Co powinniśmy zacząć robić?', 'Co całkowicie wyrzucić z projektu?'], correct: 2, exp: 'Start to nowe pomysły lub działania, które zespół powinien zacząć robić, aby poprawić efektywność.' },
+  { id: 'SF_05', lec: 'SF', q: 'Czym charakteryzują się działania umieszczane w kategorii „Stop (Zatrzymać)”?', options: ['Są cenne, ale wykonujemy ich za mało', 'Dobrze działają i warto je utrzymać bez zmian', 'Nie przynoszą korzyści, są nieefektywne lub destrukcyjne', 'To nowe pomysły na testy automatyczne'], correct: 2, exp: 'Stop obejmuje czynności nieefektywne, destrukcyjne lub nieprzynoszące korzyści — należy przestać je robić.' },
+  { id: 'SF_06', lec: 'SF', q: 'Która kategoria odpowiada pytaniu: „Co robimy dobrze i powinniśmy kontynuować?”', options: ['Continue (Kontynuować)', 'More of (Więcej)', 'Start (Rozpocząć)', 'Less of (Mniej)'], correct: 0, exp: 'Continue oznacza działania, które przynoszą pozytywne rezultaty i powinny być dalej wykonywane.' },
+  { id: 'SF_07', lec: 'SF', q: 'Co trafia do obszaru „More of (Więcej)”?', options: ['Czynności szkodliwe i bezużyteczne', 'Rzeczy bez wartości biznesowej', 'Pomysły całkowicie nowe, nigdy wcześniej niepróbowane', 'Rzeczy, które działają dobrze, ale mogłyby być częstsze lub bardziej powszechne'], correct: 3, exp: 'More of pyta „co powinniśmy robić częściej?” — wzmacnia istniejące dobre praktyki.' },
+  { id: 'SF_08', lec: 'SF', q: 'Który opis najlepiej pasuje do obszaru „Less of (Mniej)”?', options: ['Czynności całkowicie destrukcyjne i zakazane', 'Czynności mające wartość, ale których nadmiar staje się problematyczny', 'Nowe pomysły do przetestowania od zera', 'Wszystkie działania wykonywane raz w roku'], correct: 1, exp: 'Less of to działania o pewnej wartości, których jednak jest za dużo i warto je robić rzadziej.' },
+  { id: 'SF_09', lec: 'SF', q: 'Zespół zauważył, że codzienne code review bardzo pomaga, ale odbywa się za rzadko. Gdzie to wpisze na tablicy Starfish?', options: ['More of (Więcej)', 'Stop (Zatrzymać)', 'Less of (Mniej)', 'Nie nadaje się do metody Starfish'], correct: 0, exp: 'Skoro praktyka działa dobrze, ale mogłaby być powszechniejsza/częstsza, trafia do „More of”.' },
+  { id: 'SF_10', lec: 'SF', q: 'Spotkania statusowe dają pewne informacje, ale jest ich tyle, że brakuje czasu na kodowanie. Gdzie to wpisać?', options: ['Start (Rozpocząć)', 'Continue (Kontynuować)', 'Less of (Mniej)', 'More of (Więcej)'], correct: 2, exp: 'Działanie ma wartość, lecz jego nadmiar staje się problematyczny — idealny przykład dla „Less of”.' },
+  { id: 'SF_11', lec: 'SF', q: 'Zespół chce w ogóle zrezygnować z ręcznego przepisywania list błędów do Worda, bo to strata czasu. Gdzie to umieści?', options: ['Continue (Kontynuować)', 'More of (Więcej)', 'Start (Rozpocząć)', 'Stop (Zatrzymać)'], correct: 3, exp: 'Czynność nieefektywna i bez korzyści, której chcemy całkowicie zaprzestać, należy do kategorii „Stop”.' },
+  { id: 'SF_12', lec: 'SF', q: 'Czym metoda Starfish rozszerza prostszy format „Start, Stop, Continue”?', options: ['Dodaje etap wyceny Story Points i budżetu', 'Dodaje kategorie „More of (Więcej)” i „Less of (Mniej)”', 'Usuwa kategorię „Stop”', 'Zamienia wszystkie etykiety na oceny 1–5'], correct: 1, exp: 'Względem klasycznego Start/Stop/Continue rozgwiazda Starfish wprowadza dwa pośrednie obszary: More of oraz Less of.' },
+  { id: 'SF_13', lec: 'SF', q: "Do czego służy metoda Starfish jako narzędzie wizualne?", options: ["Do obliczania Velocity z ostatnich Sprintów", "Do wyceny zadań kartami z liczbami", "Do zrozumienia, co działa, co poprawić i jakie podjąć działania", "Do spisywania Kryteriów Akceptacji"], correct: 2, exp: "Starfish pomaga analizować i usprawniać sposób pracy." },
+
+  // === W5: 34 pytania (9×A, 9×B, 8×C, 8×D) ===
+  { id: 'W5_01', lec: 'W5', q: 'Czym jest Przyrost Produktu (Product Increment) według wykładu 5?', options: ['Listą wszystkich pomysłów od interesariuszy', 'Samym kodem z aktualnego Sprintu, nawet bez testów', 'Planem wydań na kolejne dwa kwartały', 'Sumą wszystkich ukończonych elementów — nowych oraz dostarczonych wcześniej'], correct: 3, exp: 'Przyrost jest narastającą sumą wszystkich ukończonych elementów (nowych i z poprzednich Sprintów).' },
+  { id: 'W5_02', lec: 'W5', q: 'Czy nieprzetestowane oprogramowanie wchodzi w skład Przyrostu Produktu?', options: ['Tak, jeśli programista skończył pisać kod', 'Nie, ponieważ wymaga dalszej pracy i nie jest ukończone', 'Tak, ale tylko w pierwszym Sprincie', 'Zależy od decyzji testera bez konsultacji z DoD'], correct: 1, exp: 'Na Przyrost patrzymy oczami klientów — nieprzetestowane oprogramowanie wymaga dalszej pracy, więc nie jest częścią Przyrostu.' },
+  { id: 'W5_03', lec: 'W5', q: 'Co oznacza skrót PSPI?', options: ['Potentially Shippable Product Increment', 'Primary Sprint Planning Index', 'Product Backlog Priority Item', 'Process Standard for Production Integration'], correct: 0, exp: 'PSPI to Potentially Shippable Product Increment — Przyrost Produktu gotowy do dostarczenia.' },
+  { id: 'W5_04', lec: 'W5', q: 'Jaką cechę powinien mieć Przyrost gotowy do dostarczenia (PSPI) na koniec każdego Sprintu?', options: ['Wymagać dwutygodniowych poprawek przed pokazaniem klientowi', 'Być jedynie dokumentacją PDF bez działającego kodu', 'Można go „jednym kliknięciem” przekazać użytkownikom', 'Być uruchamialny wyłącznie na komputerze jednego programisty'], correct: 2, exp: 'PSPI to działający produkt spełniający DoD, który jednym kliknięciem można udostępnić użytkownikom.' },
+  { id: 'W5_05', lec: 'W5', q: 'Kto decyduje o tym, czy i kiedy wydać gotowy Przyrost Produktu użytkownikom?', options: ['Product Owner', 'Scrum Master', 'Główny administrator sieci', 'Każdy programista indywidualnie'], correct: 0, exp: 'Zgodnie ze slajdem W5 o tym, czy i kiedy wydać Przyrost, decyduje Product Owner.' },
+  { id: 'W5_06', lec: 'W5', q: 'Co w kontekście pracy w Sprintach oznacza „iteracja”?', options: ['Jednorazowe napisanie całego systemu bez poprawek', 'Zatrzymanie prac nad produktem po pierwszym wydaniu', 'Brak konieczności testowania kolejnych zmian', 'Zmienianie i rozwijanie tego, co już zostało stworzone'], correct: 3, exp: 'Iteracja oznacza rozwijanie i zmienianie istniejącego, działającego produktu — od prostego do coraz bardziej rozbudowanego.' },
+  { id: 'W5_07', lec: 'W5', q: 'Kto wspólnie ustala Definicję Ukończenia (Definition of Done, DoD)?', options: ['Wyłącznie zarząd firmy', 'Wyłącznie dział sprzedaży', 'Product Owner i zespół', 'Każdy użytkownik końcowy z osobna'], correct: 2, exp: 'Product Owner i zespół wspólnie ustalają, jaką pracę należy wykonać, aby uznać Przyrost za gotowy.' },
+  { id: 'W5_08', lec: 'W5', q: 'Czym różni się Definicja Ukończenia (DoD) od Kryteriów Akceptacji (Acceptance Criteria)?', options: ['Nie ma między nimi żadnej różnicy', 'DoD jest wspólna dla wszystkich elementów Backlogu, a Kryteria Akceptacji są unikalne dla każdego elementu', 'DoD dotyczy tylko jednego przycisku, a Kryteria Akceptacji całej firmy', 'Kryteria Akceptacji pisze wyłącznie Scrum Master'], correct: 1, exp: 'DoD obowiązuje wspólnie wszystkie elementy Backlogu (np. code review, testy), a Kryteria Akceptacji są unikalne dla danego elementu.' },
+  { id: 'W5_09', lec: 'W5', q: 'Który przykład stanowi Kryterium Akceptacji (a nie element ogólnej DoD)?', options: ['Kod przeszedł code review', 'Użytkownik loguje się e-mailem i hasłem; przy błędnym haśle widzi komunikat', 'Dokumentacja jest aktualna', 'Wszystkie testy regresyjne przechodzą'], correct: 1, exp: 'Zachowanie konkretnego formularza logowania jest unikalne dla jednego elementu, więc to Kryterium Akceptacji.' },
+  { id: 'W5_10', lec: 'W5', q: 'Który zestaw najlepiej opisuje przykład ogólnej Definicji Ukończenia (DoD)?', options: ['Code review, przechodzące testy i aktualna dokumentacja', 'Kolor tła przycisku „Kup teraz”', 'Limit 3 prób wpisania PIN-u', 'Wiadomość powitalna po rejestracji konta'], correct: 0, exp: 'Code review, przechodzące testy i aktualna dokumentacja dotyczą wszystkich elementów Backlogu.' },
+  { id: 'W5_11', lec: 'W5', q: 'Co zawiera Idealna DoD przedstawiona na wykładzie 5?', options: ['Wyłącznie napisany kod bez testów', 'Tylko zatwierdzenie makiety graficznej', 'Samodzielne wdrożenie bez dokumentacji i regresji', 'Kod napisany, testy akceptacyjne, bez błędów, integracyjne, regresyjne, obciążeniowe i dokumentację'], correct: 3, exp: 'Idealna DoD obejmuje wszystkie 7 kroków prowadzących do bezpiecznego wejścia na produkcję.' },
+  { id: 'W5_12', lec: 'W5', q: 'Co się dzieje, gdy zespół stosuje Minimalną (nieukończoną) DoD i odkłada część testów „na później”?', options: ['Projekt automatycznie przyspiesza bez kosztów', 'Jakość rośnie wraz z liczbą pominiętych testów', 'Nieukończona praca narasta jak dług techniczny', 'Nie ma to wpływu na przyszłe Sprinty'], correct: 2, exp: 'Odkładanie kroków DoD (testów integracyjnych, regresyjnych, obciążeniowych, dokumentacji) tworzy narastający dług techniczny.' },
+  { id: 'W5_13', lec: 'W5', q: 'Które punkty są przykładowo odkładane „na później” w Minimalnej DoD ze slajdów W5?', options: ['Napisanie kodu i kompilacja', 'Testy akceptacyjne i brak krytycznych błędów', 'Testy integracyjne, regresyjne, obciążeniowe i dokumentacja', 'Stworzenie konta w systemie Git'], correct: 2, exp: 'Na slajdzie Minimalna DoD zielony ptaszek mają kod, testy akceptacyjne i brak błędów, a odłożone są testy integracyjne, regresyjne, obciążeniowe i dokumentacja.' },
+  { id: 'W5_14', lec: 'W5', q: 'Co oznacza badanie Standish Group (XP 2002) przywołane w temacie nadprodukcji?', options: ['Że 100% funkcji w aplikacjach jest używane codziennie', 'Że 64% funkcji jest używanych rzadko albo wcale (19% rzadko + 45% nigdy)', 'Że zespoły Scrum są zawsze za wolne', 'Że dokumentacja zastępuje testy'], correct: 1, exp: 'Badanie J. Johnsona (XP 2002) pokazało: 45% nigdy, 19% rzadko (razem 64%), 16% czasami, 13% często, 7% zawsze.' },
+  { id: 'W5_15', lec: 'W5', q: 'Jaki odsetek funkcji w badaniu Standish Group (XP 2002) był używany „Zawsze”?', options: ['7%', '16%', '20%', '45%'], correct: 0, exp: 'W badaniu z XP 2002 jedynie 7% funkcji używano „Zawsze”, a 13% „Często”.' },
+  { id: 'W5_16', lec: 'W5', q: 'Jaki odsetek funkcji w badaniu Standish Group (XP 2002) był używany „Nigdy”?', options: ['13%', '19%', '30%', '45%'], correct: 3, exp: 'Aż 45% analizowanych funkcji w aplikacjach wewnętrznych nie było używanych nigdy.' },
+  { id: 'W5_17', lec: 'W5', q: 'Jaką proporcję pokazuje nowsze badanie Standish Group (CHAOS Manifesto 2013)?', options: ['20% często używane, 30% czasami, 50% rzadko albo nigdy', '50% zawsze, 30% często, 20% rzadko', '10% często, 10% czasami, 80% nigdy', '33% często, 33% czasami, 34% nigdy'], correct: 0, exp: 'CHAOS Manifesto 2013: 20% często używane, 30% czasami, 50% rzadko albo nigdy.' },
+  { id: 'W5_18', lec: 'W5', q: 'Co w badaniu XP 2002 oznacza suma kategorii „Zawsze” (7%) i „Często” (13%)?', options: ['13% wszystkich funkcji', '64% wszystkich funkcji', '20% wszystkich funkcji', '36% wszystkich funkcji'], correct: 2, exp: '7% + 13% = 20% funkcji naprawdę intensywnie używanych (co odpowiada 20% w CHAOS Manifesto 2013).' },
+  { id: 'W5_19', lec: 'W5', q: 'Co według wykładu 5 jest głównym problemem wielu organizacji w kontekście nadprodukcji?', options: ['Zbyt mała liczba spotkań statusowych', 'Zbyt duża ilość pracy (budowanie zbędnych funkcji), a nie zbyt mała prędkość zespołów', 'Zbyt mało warstw w architekturze', 'Brak oddzielnego działu do pisania makiet'], correct: 1, exp: 'Wykład podkreśla: problemem nie jest zbyt mała prędkość zespołów, tylko nadmiar pracy i zbędne funkcje.' },
+  { id: 'W5_20', lec: 'W5', q: 'Jaka myśl ze slajdu W5 dosadnie podsumowuje koszt tworzenia nieużywanych funkcji?', options: ['Każda funkcja, nawet nieużywana, zwiększa stabilność systemu', 'Najlepiej budować wszystko od razu, na wypadek gdyby się przydało', 'Wystarczy dołożyć więcej testerów, a funkcja zacznie być potrzebna', 'Taniej jest wysłać cały zespół na płatne wakacje, niż rozwijać funkcje, których nikt nie potrzebuje'], correct: 3, exp: 'To dosłowny cytat ze slajdu W5 ilustrujący wagę usuwania zbędnych funkcji.' },
+  { id: 'W5_21', lec: 'W5', q: 'Na czym polega pierwsza z „3 zasad dobrze wykonanej pracy” (dostarczanie wartości w każdym Sprincie)?', options: ['Najpierw budujemy całą bazę danych, w następnym kwartale całe API, a na końcu UI', 'Przez pierwsze trzy Sprinty piszemy tylko dokumentację techniczną', 'Każdy programista oddaje własny osobny produkt', 'Zamiast budować warstwami, dostarczamy działający fragment przechodzący przez cały system (np. od logowania po dostawę)'], correct: 3, exp: 'Kompletna pionowa ścieżka użytkownika (Logowanie → Wyszukiwanie → Koszyk → Płatność → Dostawa) daje realną wartość.' },
+  { id: 'W5_22', lec: 'W5', q: 'W jaki sposób powinna przebiegać komunikacja według drugiej zasady dobrze wykonanej pracy?', options: ['PO zbiera oczekiwania i przekazuje zespołowi priorytety, a szczegóły zespół ustala bezpośrednio z użytkownikami', 'Zespół ma zakaz rozmów z użytkownikami i czeka wyłącznie na e-maile od zarządu', 'Klienci ustalają priorytety bezpośrednio z każdym testerem osobno', 'Wszystkie szczegóły techniczne omawia wyłącznie dział handlowy'], correct: 0, exp: 'PO zarządza oczekiwaniami i priorytetami, natomiast szczegóły zespół wyjaśnia bezpośrednio z użytkownikami.' },
+  { id: 'W5_23', lec: 'W5', q: 'Które trzy pytania opisują trzecią zasadę — zrozumienie kontekstu użytkownika?', options: ['Kiedy? Za ile? Kto zatwierdzi?', 'Kto? Co? Dlaczego?', 'Jaki język? Jaki framework? Jaki serwer?', 'Ile linii kodu? Ile klas? Ile testów?'], correct: 1, exp: 'Zespół musi rozumieć, kim są użytkownicy (Kto?), czego potrzebują (Co?) i po co (Dlaczego?).' },
+  { id: 'W5_24', lec: 'W5', q: 'Jaką rolę pełni Product Backlog (Backlog Produktu)?', options: ['Jest niezmienną umową na cały rok', 'Jest prywatną listą życzeń jednego programisty', 'Jest uporządkowaną według ważności listą elementów (PBI) o wartości biznesowej', 'Jest listą zamkniętych błędów po zakończeniu projektu'], correct: 2, exp: 'Backlog Produktu to uporządkowana lista PBI (Product Backlog Items), uszeregowana od najważniejszych.' },
+  { id: 'W5_25', lec: 'W5', q: 'Co powinien zrobić Product Owner z elementem Backlogu, który nie ma żadnej wartości biznesowej?', options: ['Zostawić go na samej górze listy', 'Przesunąć go do aktualnego Sprintu', 'Usunąć go z Backlogu Produktu', 'Nadać mu najwyższy priorytet na wszelki wypadek'], correct: 2, exp: 'Każdy element PBI musi nieść wartość biznesową dla użytkowników, klientów lub interesariuszy — w przeciwnym razie PO powinien go usunąć.' },
+  { id: 'W5_26', lec: 'W5', q: 'Jakie elementy znajdują się na samej górze Backlogu Produktu (poziom „Teraz”)?', options: ['Luźne pomysły na daleką przyszłość', 'Elementy do wyrzucenia', 'Niewiadome hipotezy bez żadnego opisu', 'Elementy gotowe do realizacji w najbliższym Sprincie'], correct: 3, exp: 'Góra Backlogu („Teraz”) to elementy gotowe do implementacji w najbliższym Sprincie.' },
+  { id: 'W5_27', lec: 'W5', q: 'Kiedy analizuje się elementy znajdujące się w środkowej strefie Backlogu („Następne 1–2 Sprinty”)?', options: ['Podczas Porządkowania Backlogu (Refinement)', 'Podczas Codziennego Scruma po zakończeniu Sprintu', 'Dopiero po wdrożeniu na produkcję', 'Nigdy — są od razu usuwane'], correct: 0, exp: 'Środkowa część Backlogu (wyprzedzenie 1–2 Sprintów) jest analizowana podczas Porządkowania Backlogu.' },
+  { id: 'W5_28', lec: 'W5', q: 'Co może stać się z elementami z samego dołu Backlogu („Później albo wcale”)?', options: ['Muszą zostać wykonane jako pierwsze', 'Mogą nigdy nie zostać zrealizowane i trafić do kosza', 'Automatycznie przechodzą do DoD', 'Są realizowane poza wiedzą Product Ownera'], correct: 1, exp: 'Mało ważne elementy na dole listy mogą nigdy nie doczekać się realizacji i ostatecznie trafić do kosza.' },
+  { id: 'W5_29', lec: 'W5', q: 'Co oznacza skrót PBI używany w kontekście Backlogu Produktu?', options: ['Production Bug Index', 'Product Backlog Item', 'Project Budget Indicator', 'Primary Branch Integration'], correct: 1, exp: 'PBI oznacza element Backlogu Produktu (ang. Product Backlog Item).' },
+  { id: 'W5_30', lec: 'W5', q: 'Które stwierdzenie o budowaniu systemu „warstwami” vs „przejściem przez cały system” jest poprawne?', options: ['Budowanie samych warstw daje pełną ścieżkę użytkownika od pierwszego Sprintu', 'Dostarczanie kompletnej ścieżki użytkownika nie wymaga backendu', 'Budowanie pełnej ścieżki (logowanie → wyszukiwanie → koszyk → płatność → dostawa) dostarcza wartość w każdym Sprincie', 'Obie strategie dają dokładnie ten sam efekt w pierwszym Sprincie'], correct: 2, exp: 'Pionowy przekrój przez cały system pozwala dostarczyć użytkownikowi realną wartość zamiast samej niekompletnej warstwy.' },
+  { id: 'W5_31', lec: 'W5', q: 'Dlaczego nieukończona DoD jest szczególnie groźna z perspektywy kolejnych Sprintów?', options: ['Ponieważ zmniejsza liczbę spotkań', 'Ponieważ uniemożliwia dodawanie nowych elementów do Backlogu', 'Ponieważ wymusza używanie kart Kolory', 'Ponieważ „zostawione na później” kroki narastają i mszczą się w przyszłości jak dług techniczny'], correct: 3, exp: 'Każde pominięcie testów lub dokumentacji kumuluje się w dług techniczny spowalniający przyszłe wydania.' },
+  { id: 'W5_32', lec: 'W5', q: 'Czyje oczy / perspektywa są najważniejsze przy ocenie, czy coś jest częścią Przyrostu Produktu?', options: ['Klientów i użytkowników', 'Wyłącznie autora kodu', 'Wyłącznie działu HR', 'Konkurencji rynkowej'], correct: 0, exp: 'Na Przyrost patrzymy oczami klientów i użytkowników — liczy się tylko ukończony, działający element.' },
+  { id: 'W5_33', lec: 'W5', q: 'Ile procent funkcji w badaniu Standish Group XP 2002 używano „Czasami”?', options: ['16%', '7%', '45%', '50%'], correct: 0, exp: 'Rozkład XP 2002: Zawsze 7%, Często 13%, Czasami 16%, Rzadko 19%, Nigdy 45%.' },
+  { id: 'W5_34', lec: 'W5', q: 'Co w badaniu XP 2002 sumuje się do słynnych 64% funkcji rzadko używanych lub wcale?', options: ['Zawsze (7%) + Często (13%) + Czasami (16%)', 'Rzadko (19%) + Nigdy (45%)', 'Czasami (16%) + Nigdy (45%)', 'Często (13%) + Rzadko (19%)'], correct: 1, exp: '19% (Rzadko) + 45% (Nigdy) = 64% funkcji rzadko używanych albo wcale.' },
+  { id: 'W5_35', lec: 'W5', q: "Co opisuje Definicja Ukończenia?", options: ["Kto i kiedy zapłaci za kolejny etap projektu", "Co należy zrobić, aby uznać element za gotowy do oddania klientowi", "W jakiej kolejności zespół bierze urlopy", "Jakie funkcje mogą kiedyś trafić do Backlogu"], correct: 1, exp: "DoD dotyczy gotowości elementu do dostarczenia." },
+  { id: 'W5_36', lec: 'W5', q: "Jakie zastrzeżenie dotyczy badania Standish Group z XP 2002?", options: ["Dotyczyło wyłącznie gier mobilnych", "Objęło niewielką liczbę aplikacji wewnętrznych", "Objęło wszystkie firmy na świecie", "Mierzyło prędkość zespołów zamiast użycia funkcji"], correct: 1, exp: "Slajd zaznacza ograniczony zakres badania." },
+  { id: 'W5_37', lec: 'W5', q: "Jaki wniosek z danych CHAOS Manifesto 2013 podano na wykładzie 5?", options: ["Skupiaj się na funkcjach, które dają największą wartość", "Buduj jak najwięcej funkcji, żeby zwiększyć ich użycie", "Skracaj testy, aby przyspieszyć pracę zespołu", "Nie mierz, z których funkcji korzystają użytkownicy"], correct: 0, exp: "Problemem jest nadprodukcja, nie prędkość." },
+  { id: 'W5_38', lec: 'W5', q: "Kto ustala szczegóły bezpośrednio z użytkownikami według drugiej zasady dobrze wykonanej pracy?", options: ["Wyłącznie Product Owner", "Wyłącznie Scrum Master", "Dział sprzedaży", "Zespół"], correct: 3, exp: "PO przekazuje priorytety, a szczegóły zespół ustala z użytkownikami." },
+
+  // === W6: 34 pytania (8×A, 8×B, 9×C, 9×D) ===
+  { id: 'W6_01', lec: 'W6', q: 'Czym jest estymacja według wykładu 6?', options: ['Gwarancją dotrzymania dokładnego terminu co do minuty', 'Szacowaniem czasu, wysiłku, kosztów lub innych zasobów potrzebnych do wykonania zadania', 'Spisywaniem raportu z ukończonego Sprintu', 'Testowaniem wydajności serwera'], correct: 1, exp: 'Estymacja to szacowanie potrzebnego czasu, wysiłku, kosztów lub innych zasobów — metoda zależy od kontekstu pracy.' },
+  { id: 'W6_02', lec: 'W6', q: 'Przez jaki współczynnik menedżerowie często mnożą wycenę otrzymaną od deweloperów w złożonym środowisku?', options: ['Od 0,2 do 0,5', 'Zawsze dokładnie przez 1,0', 'Od 1,6 do 3,2', 'Od 10 do 15'], correct: 2, exp: 'Slajd W6 podaje, że menedżerowie często mnożą wyceny deweloperów przez współczynnik od 1,6 do 3,2.' },
+  { id: 'W6_03', lec: 'W6', q: 'Jakie są trzy konsekwencje niepewności w modelu adaptacyjnym?', options: ['Skupienie się na uczeniu, ograniczenie czasu na estymowanie i planowanie wielopoziomowe', 'Brak planowania, brak testów i praca w pojedynkę', 'Stały zakres, stały koszt i dokładne wyceny w 100%', 'Podwojenie zespołu, dodanie raportów i wydłużenie Sprintów'], correct: 0, exp: 'Niepewność wymusza: 1. skupienie na uczeniu, 2. ograniczenie czasu na estymowanie, 3. planowanie wielopoziomowe.' },
+  { id: 'W6_04', lec: 'W6', q: 'Co w modelu adaptacyjnym może zawierać Backlog Produktu oprócz nowych funkcji?', options: ['Wyłącznie listę błędów składniowych', 'Wyłącznie rachunki za prąd biura', 'Regulamin parkingu pracowniczego', 'Hipotezy do potwierdzenia i eksperymenty do przeprowadzenia'], correct: 3, exp: 'Uczenie powinno być zaplanowane — Backlog obejmuje również hipotezy i eksperymenty.' },
+  { id: 'W6_05', lec: 'W6', q: 'Jaka sekwencja ilustruje zaplanowane uczenie się na wykładzie 6?', options: ['Wdrożenie → Rezygnacja → Nowy zespół', 'Raport → Podpis → Budżet', 'Kod → Kompilacja → Urlop', 'Hipoteza → Eksperyment → Wnioski → kolejna iteracja'], correct: 3, exp: 'Cykl uczenia: Hipoteza → Eksperyment → Wnioski → kolejna iteracja.' },
+  { id: 'W6_06', lec: 'W6', q: 'Dlaczego w pracy iteracyjnej nigdy nie otrzymamy oszacowań dokładnych w 100%?', options: ['Ponieważ deweloperzy nie znają matematyki', 'Bo Backlog Produktu stale ewoluuje, a pracochłonność elementów się zmienia', 'Ponieważ zabrania tego licencja Git', 'Ponieważ każda firma celowo ukrywa dane'], correct: 1, exp: 'Skupienie na uczeniu powoduje ciągłe zmiany w Backlogu i jego pracochłonności, dlatego warto ograniczyć czas na estymowanie.' },
+  { id: 'W6_07', lec: 'W6', q: 'Jakie trzy główne podejścia do wycen wyróżniono na wykładzie 6?', options: ['SQL, NoSQL i JSON', 'Sprint, Kanban i Waterfall', 'Brak wycen, czas (godziny/dni) oraz wyceny relatywne (SP, rozmiary koszulek)', 'Długość kodu, liczba plików i liczba commitów'], correct: 2, exp: 'Najczęstsze podejścia: 1. brak wycen, 2. wyceny czasowe, 3. wyceny relatywne.' },
+  { id: 'W6_08', lec: 'W6', q: 'Kiedy podejście „brak wycen” sprawdza się najlepiej?', options: ['Gdy elementy Backlogu (PBI) są rozbite na małe, podobne i dobrze zrozumiane kawałki', 'Gdy nikt w zespole nie rozumie wymagań', 'Gdy zadania trwają po trzy miesiące każde', 'Gdy projekt realizuje zewnętrzny podwykonawca bez kontaktu'], correct: 0, exp: 'Gdy PBI są małe i porównywalne, zamiast sumować wyceny, wystarczy po prostu policzyć elementy.' },
+  { id: 'W6_09', lec: 'W6', q: 'Na czym polega ryzyko szacowania w jednostkach czasu (godzinach/dniach) według W6?', options: ['Nie da się zapisać liczby godzin w komputerze', 'Jest zakazane w dokumentacji Scruma', 'Doświadczony oceni zadanie np. na 1 h, a nowy na 5 h — trudno wtedy o porozumienie', 'Zawsze wychodzi ujemna liczba'], correct: 2, exp: 'Wycena czasowa zależy od tego, kto wykona pracę (np. 1 h vs 5 h), więc obaj mogą mieć rację, ale ciężko o jedną wartość.' },
+  { id: 'W6_10', lec: 'W6', q: 'Czym charakteryzują się Story Points (SP)?', options: ['Są wycenami relatywnymi bez jednostek czasu, uśrednionymi dla zespołu', 'Zawsze oznaczają dokładnie 1 godzinę programowania', 'Są przypisywane wyłącznie do konkretnej osoby', 'Służą tylko do wyznaczania wysokości premii'], correct: 0, exp: 'Story Points porównują zadania między sobą bez jednostek czasu i bez przypisywania zadania do konkretnej osoby.' },
+  { id: 'W6_11', lec: 'W6', q: 'Co oznacza, że jedno zadanie ma wycenę 2 SP, a inne 1 SP?', options: ['Że pierwsze wykona tylko senior', 'Że pierwsze jest mniej więcej dwa razy większe niż drugie', 'Że pierwsze trwa dokładnie 2 minuty', 'Że drugie jest ważniejsze biznesowo'], correct: 1, exp: 'W wycenie relatywnej 2 SP oznacza zadanie około dwukrotnie większe od wzorcowego 1 SP.' },
+  { id: 'W6_12', lec: 'W6', q: 'W drogowej analogii z wykładu 6, jeśli Kraków–Katowice (~80 km) to 1 Punkt Drogowy (PD), to ile wynosi trasa Kraków–Warszawa (~300 km)?', options: ['Dokładnie 10 PD', '0,5 PD', '2 PD', 'Około 4 PD'], correct: 3, exp: 'Trasa Kraków–Warszawa jest prawie 4× dłuższa (~300 km vs ~80 km), więc to ok. 4 PD — niezależnie od prędkości kierowcy.' },
+  { id: 'W6_13', lec: 'W6', q: 'Jak brzmi kluczowa zasada planowania wielopoziomowego z wykładu 6?', options: ['PLANUJ TYLKO TYLE, ILE JEST KONIECZNE', 'Zaplanuj każdą godzinę na cały rok z góry', 'Nigdy nie rób żadnych planów', 'Nie zmieniaj planu nawet po odkryciu błędów'], correct: 0, exp: 'Im bardziej szczegółowy plan, tym mocniej się go trzymamy i łatwiej przeoczyć ważniejsze zmiany.' },
+  { id: 'W6_14', lec: 'W6', q: 'Która kolejność poziomów planowania (od najszerszego horyzontu do najbardziej szczegółowego) jest poprawna?', options: ['Dzień → Sprint → Plan wydań → Wizja produktu', 'Sprint → Wizja → Dzień → Plan wydań', 'Wizja produktu (lata) → Plan wydań (miesiące) → Sprint (tygodnie) → Dzień (godziny)', 'Plan wydań → Dzień → Wizja → Sprint'], correct: 2, exp: 'Szczegółowość rośnie od Wizji produktu (lata) przez Plan wydań (miesiące) i Sprint (tygodnie) aż po Daily Scrum (godziny).' },
+  { id: 'W6_15', lec: 'W6', q: 'Czym jest pojemność Sprintu nazywana również prędkością (Velocity)?', options: ['Maksymalną liczbą spotkań w ciągu dnia', 'Liczbą linii kodu napisanych w jednym pliku', 'Czasem ładowania strony głównej', 'Średnią liczbą punktów (np. SP) dostarczonych w kilku ostatnich Sprintach'], correct: 3, exp: 'Velocity to średnia z kilku ostatnich Sprintów pokazująca, ile pracy zespół zwykle mieści w jednym Sprincie.' },
+  { id: 'W6_16', lec: 'W6', q: 'Zespół ukończył w ostatnich trzech Sprintach kolejno 22 SP, 20 SP i 18 SP. Jaka jest jego średnia Velocity?', options: ['18 SP', '20 SP', '21 SP', '60 SP'], correct: 1, exp: '(22 + 20 + 18) / 3 = 60 / 3 = 20 SP — to dokładny przykład z wykładu 6.' },
+  { id: 'W6_17', lec: 'W6', q: 'Jakie znaczenie ma wyliczona wartość Velocity podczas Planowania Sprintu?', options: ['Pozwala zwolnić najsłabszego członka zespołu', 'Służy jako sztywny limit czasu Daily Scrum', 'Zastępuje Kryteria Akceptacji', 'Pomaga określić, ile elementów można umieścić w Backlogu Sprintu'], correct: 3, exp: 'Znając pojemność Sprintu (Velocity), zespół dobiera realistyczną liczbę elementów do Backlogu Sprintu.' },
+  { id: 'W6_18', lec: 'W6', q: 'Czym jest Poker planistyczny (Planning Poker)?', options: ['Grą integracyjną organizowaną tylko po wydaniu produktu', 'Interaktywną techniką estymacji złożoności i rozmiaru zadań z udziałem całego zespołu', 'Narzędziem do automatycznego testowania aplikacji', 'Metodą losowego przydzielania urlopów'], correct: 1, exp: 'Planning Poker angażuje cały zespół i ujawnia różnice w rozumieniu złożoności zadań.' },
+  { id: 'W6_19', lec: 'W6', q: 'Jaki jest pierwszy krok przebiegu Pokera planistycznego z wykładu 6?', options: ['Jednoczesne odkrycie kart', 'Uzasadnienie skrajnych głosów', 'Wybór zadań (PO krótko przedstawia PBI do oszacowania)', 'Zamknięcie Sprintu'], correct: 2, exp: 'Kolejność: 1. Wybór zadań, 2. Karty, 3. Dyskusja, 4. Estymacja (jednoczesne odkrycie), 5. Ponowna estymacja, 6. Kolejne zadania.' },
+  { id: 'W6_20', lec: 'W6', q: 'W jaki sposób ujawnia się wybrane karty w kroku 4 Pokera planistycznego?', options: ['Wszyscy odkrywają karty jednocześnie', 'Najpierw odkrywa Product Owner, a potem reszta dopasowuje głos', 'Każdy wysyła swoją kartę w przyszłym tygodniu', 'Pokazuje się tylko średnią bez głosowania'], correct: 0, exp: 'Jednoczesne odkrycie kart zapobiega sugerowaniu się oceną innych członków zespołu.' },
+  { id: 'W6_21', lec: 'W6', q: 'Co dzieje się w kroku 5 („Ponowna estymacja”), gdy w głosowaniu pojawią się duże różnice?', options: ['Przyjmuje się zawsze najniższą wycenę', 'Osoby ze skrajnymi wycenami uzasadniają swój wybór, a zespół głosuje ponownie aż do porozumienia', 'Zadanie zostaje automatycznie usunięte z projektu', 'Decyzję podejmuje dział prawny'], correct: 1, exp: 'Rozmowa osób z najwyższą i najniższą kartą ujawnia ukryte założenia i prowadzi do ponownego głosowania.' },
+  { id: 'W6_22', lec: 'W6', q: 'Który ciąg liczb przedstawia skalę Fibonacciego używaną w Pokerze planistycznym na W6?', options: ['1, 2, 4, 8, 16, 32', '10, 20, 30, 40, 50', '1, 3, 6, 9, 12, 15', '1, 2, 3, 5, 8, 13, 21'], correct: 3, exp: 'Skala Fibonacciego ze slajdu W6 to 1, 2, 3, 5, 8, 13, 21.' },
+  { id: 'W6_23', lec: 'W6', q: 'Dlaczego w skali Fibonacciego odstępy między kolejnymi wartościami rosną?', options: ['Im większe zadanie, tym większa niepewność oszacowania', 'Ponieważ mniejsze zadania są zawsze trudniejsze do ocenienia', 'Żeby utrudnić obliczenie sumy punktów', 'Z powodu ograniczeń kart papierowych'], correct: 0, exp: 'Dla dużych zadań nie ma sensu udawać precyzji (np. 19 vs 20) — rosnące odstępy oddają rosnącą niepewność.' },
+  { id: 'W6_24', lec: 'W6', q: 'Jakie wartości zawiera skala „Potęgi dwójki” ze slajdu W6?', options: ['2, 4, 6, 8, 10, 12', '1, 2, 3, 5, 8, 13', '1, 2, 4, 8, 16, 32', '1, 5, 10, 25, 50, 100'], correct: 2, exp: 'Potęgi dwójki (1, 2, 4, 8, 16, 32) opisano na wykładzie jako skalę prostą i łatwą do zrozumienia.' },
+  { id: 'W6_25', lec: 'W6', q: 'Kiedy najlepiej sięgnąć po skalę „Rozmiary koszulek” (XS, S, M, L, XL)?', options: ['Gdy wystarczy ogólna estymacja', 'Gdy trzeba wyliczyć co do minuty czas pracy bazy danych', 'Gdy chcemy obliczyć precyzyjną średnią arytmetyczną z liter', 'Wyłącznie przy projektowaniu stron sklepów odzieżowych'], correct: 0, exp: 'Rozmiary koszulek (XS, S, M, L, XL) stosuje się, gdy wystarczy ogólna, szybka estymacja względna.' },
+  { id: 'W6_26', lec: 'W6', q: 'Która skala Pokera planistycznego z wykładu 6 wykorzystuje etykiety „łatwe, średnie, trudne” i jest bardziej subiektywna?', options: ['Fibonacci', 'Potęgi dwójki', 'Rozmiary koszulek', 'Kolory'], correct: 3, exp: 'Skala Kolory (łatwe, średnie, trudne) została opisana na slajdzie W6 jako bardziej subiektywne oznaczenia.' },
+  { id: 'W6_27', lec: 'W6', q: 'Co oznacza karta „?” w talii Pokera planistycznego na wykładzie 6?', options: ['Zadanie jest nieważne', 'Nie wiem', 'Potrzebuję przerwy', 'Zadanie jest warte 0 SP'], correct: 1, exp: '„?” oznacza „nie wiem”. Potrzebę przerwy sygnalizuje osobna karta z filiżanką kawy.' },
+  { id: 'W6_28', lec: 'W6', q: 'Które stwierdzenie o wszystkich skalach w Pokerze planistycznym jest prawdziwe?', options: ['Każda z nich przelicza 1 punkt na stałą liczbę roboczogodzin', 'Można je używać wyłącznie pojedynczo w ciszy bez dyskusji', 'Są względne i nie opierają się na jednostkach czasu', 'Wymagają zatwierdzenia przez dział kadr'], correct: 2, exp: 'Skale w Pokerze planistycznym są relatywne — oceniają złożoność/rozmiar względem siebie, bez jednostek czasu.' },
+  { id: 'W6_29', lec: 'W6', q: 'Co jest kluczowe, aby karty numeryczne w zespole działały poprawnie?', options: ['Kupienie kart ze złoconymi krawędziami', 'Stosowanie co tydzień zupełnie nowej skali', 'Aby zespół ustalił i rozumiał, co oznacza każda wartość na skali (dopasowanie do zespołu)', 'Ukrycie znaczenia liczb przed nowymi członkami'], correct: 2, exp: 'Zespół powinien wspólnie rozumieć znaczenie wartości i dopasować skalę do siebie oraz projektu.' },
+  { id: 'W6_30', lec: 'W6', q: 'Co robią uczestnicy w kroku 3 Pokera planistycznego („Dyskusja”)?', options: ['Omawiają zadanie, zadają pytania i wyjaśniają wątpliwości', 'Rozpoczynają pisanie kodu na produkcji', 'Wychodzą na przerwę obiadową', 'Zapisują Velocity w raporcie rocznym'], correct: 0, exp: 'Dyskusja (krok 3) służy doprecyzowaniu zakresu i rozwianiu wątpliwości przed głosowaniem kartami.' },
+  { id: 'W6_31', lec: 'W6', q: 'Kto dostaje talię kart w kroku 2 Pokera planistycznego?', options: ['Wyłącznie Scrum Master', 'Każdy członek zespołu biorący udział w estymacji', 'Wyłącznie zarząd firmy', 'Wyłącznie klient zewnętrzny'], correct: 1, exp: 'Każdy członek zespołu otrzymuje talię kart z wartościami wybranej skali (np. Story Points).' },
+  { id: 'W6_32', lec: 'W6', q: 'Dlaczego w złożonym środowisku estymowanie bywa nazywane na wykładzie „zgadywaniem”?', options: ['Bo zespół nigdy nie zna języka programowania', 'Ponieważ planowanie nie ma w Scrumie żadnego sensu', 'Bo w zadaniach adaptacyjnych zawsze jest niepewność i nawet wiedza nie daje 100% pewności', 'Ponieważ karty wybiera się z zamkniętymi oczami'], correct: 2, exp: 'W złożonym środowisku estymowanie to zgadywanie — często poparte wiedzą, ale nadal obarczone niepewnością.' },
+  { id: 'W6_33', lec: 'W6', q: 'Które z poniższych narzędzi wyceny jest najwygodniejsze, gdy chcemy bezpośrednio porównywać złożoność zadań bez przypisywania konkretnego wykonawcy?', options: ['Dokładna liczba minut juniora', 'Stawka dzienna w złotówkach', 'Story Points (wycena relatywna)', 'Wiek projektu w miesiącach'], correct: 2, exp: 'Story Points abstrahują od indywidualnego tempa konkretnej osoby i dają wspólną miarę dla zespołu.' },
+  { id: 'W6_34', lec: 'W6', q: 'Jaki jest główny wniosek płynący z „planowania wielopoziomowego” dla codziennej pracy zespołu?', options: ['Wszystkie Sprinty na rok do przodu powinny mieć dokładny harmonogram godzinowy', 'Plan wizji produktu musi być bardziej szczegółowy niż Daily Scrum', 'Planowanie wydań eliminuje potrzebę codziennego Scruma', 'Szczegółowo planujemy tylko najbliższy horyzont (dzień/Sprint), a dalsze poziomy pozostawiamy ogólniejsze'], correct: 3, exp: 'Najwięcej szczegółów ma poziom Dnia i Sprintu, a im dalej (Plan wydań, Wizja), tym plan pozostaje bardziej ogólny.' },
+  { id: 'W6_35', lec: 'W6', q: "Co oznacza karta z filiżanką kawy w Pokerze planistycznym?", options: ["Nie wiem, ile to zajmie", "Potrzebuję przerwy", "Zadanie jest bardzo łatwe", "Zgadzam się z większością"], correct: 1, exp: "Slajd: „?” = nie wiem, filiżanka = potrzebuję przerwy." },
+  { id: 'W6_36', lec: 'W6', q: "Jaki rodzaj wycen pozwala oszacować pojemność Sprintu według wykładu 6?", options: ["Wyłącznie wyceny w minutach", "Wyceny relatywne", "Brak jakichkolwiek danych", "Wyceny kosztów licencji"], correct: 1, exp: "Velocity liczy się na podstawie wycen relatywnych." },
+  { id: 'W6_37', lec: 'W6', q: "Jakie jest ryzyko bardzo dokładnego i rozbudowanego planowania?", options: ["Mocno trzymamy się planu i łatwiej przeoczyć inne ważne rzeczy", "Zespół przestaje dostarczać jakąkolwiek dokumentację", "Story Points zamieniają się automatycznie w godziny", "Backlog Produktu przestaje mieć właściciela"], correct: 0, exp: "Dlatego planuje się tylko tyle, ile jest konieczne." },
+
+  // === EXT: pytania spoza slajdów (Manifest Agile, Scrum Guide 2020) ===
+  { id: 'EXT_01', lec: 'EXT', q: "Co według 1. zasady Manifestu Agile jest najwyższym priorytetem?", options: ["Dokładne wykonanie planu ustalonego na początku projektu", "Stworzenie pełnej dokumentacji przed rozpoczęciem pracy", "Maksymalne wykorzystanie czasu każdego programisty", "Zadowolenie klienta dzięki wczesnemu i ciągłemu dostarczaniu wartościowego oprogramowania"], correct: 3, exp: "Zasada 1." },
+  { id: 'EXT_02', lec: 'EXT', q: "Jak Manifest Agile podchodzi do zmian wymagań na późnym etapie?", options: ["Należy je odrzucać po zakończeniu analizy", "Można je przyjąć tylko po zakończeniu projektu", "Należy je przyjmować, nawet późno w procesie", "Powinny wymagać nowej umowy za każdym razem"], correct: 2, exp: "Zasada 2." },
+  { id: 'EXT_03', lec: 'EXT', q: "Jaką częstotliwość dostarczania działającego oprogramowania preferuje Manifest Agile?", options: ["Jedno wydanie na koniec projektu", "Częstą, z preferencją dla krótszych odstępów", "Wydanie raz w roku", "Dowolną, bo nie ma to znaczenia"], correct: 1, exp: "Zasada 3." },
+  { id: 'EXT_04', lec: 'EXT', q: "Jak według Manifestu Agile powinni współpracować ludzie biznesu i programiści?", options: ["Tylko na początku i na końcu projektu", "Codziennie przez cały projekt", "Wyłącznie przez dokumenty", "Raz na kwartał na przeglądzie"], correct: 1, exp: "Zasada 4." },
+  { id: 'EXT_05', lec: 'EXT', q: "Wokół kogo według Manifestu Agile należy budować projekty?", options: ["Wokół zmotywowanych ludzi, dając im wsparcie i zaufanie", "Wokół narzędzi, do których ludzie mają się dostosować", "Wokół kierownika kontrolującego każde zadanie", "Wokół osób o jednej wąskiej specjalizacji"], correct: 0, exp: "Zasada 5." },
+  { id: 'EXT_06', lec: 'EXT', q: "Jaki sposób przekazywania informacji Manifest Agile uznaje za najbardziej efektywny?", options: ["Obszerne specyfikacje", "Korespondencję mailową", "Comiesięczne raporty", "Rozmowę twarzą w twarz"], correct: 3, exp: "Zasada 6." },
+  { id: 'EXT_07', lec: 'EXT', q: "Co jest podstawową miarą postępu według Manifestu Agile?", options: ["Procent wykonanych zadań", "Liczba przepracowanych godzin", "Działające oprogramowanie", "Liczba stron dokumentacji"], correct: 2, exp: "Zasada 7." },
+  { id: 'EXT_08', lec: 'EXT', q: "Jakie tempo pracy promuje Manifest Agile?", options: ["Coraz szybsze w każdej kolejnej iteracji", "Intensywne nadgodziny przed każdym wydaniem", "Zrównoważone, możliwe do utrzymania bez końca", "Zmienne, zależne tylko od terminu umowy"], correct: 2, exp: "Zasada 8." },
+  { id: 'EXT_09', lec: 'EXT', q: "Co według 9. zasady Manifestu Agile zwiększa zwinność?", options: ["Rezygnacja z projektowania na rzecz szybkości", "Ciągła dbałość o doskonałość techniczną i dobry projekt", "Odkładanie testów na koniec projektu", "Dodawanie funkcji na wszelki wypadek"], correct: 1, exp: "Zasada 9." },
+  { id: 'EXT_10', lec: 'EXT', q: "Jak Manifest Agile rozumie prostotę?", options: ["Jako sztukę maksymalizowania pracy niewykonanej", "Jako pisanie jak najkrótszych nazw w kodzie", "Jako rezygnację z testów i przeglądów", "Jako pracę bez żadnego planu"], correct: 0, exp: "Zasada 10." },
+  { id: 'EXT_11', lec: 'EXT', q: "Skąd według Manifestu Agile pochodzą najlepsze architektury i projekty?", options: ["Od zewnętrznego audytora", "Z dokumentu zatwierdzonego przed projektem", "Od jednego kierownika technicznego", "Od samoorganizujących się zespołów"], correct: 3, exp: "Zasada 11." },
+  { id: 'EXT_12', lec: 'EXT', q: "Kto według Scrum Guide 2020 może anulować Sprint?", options: ["Tylko Scrum Master", "Każdy Deweloper", "Dowolny interesariusz", "Tylko Product Owner"], correct: 3, exp: "Sprint anuluje PO." },
+  { id: 'EXT_13', lec: 'EXT', q: "Kiedy Sprint może zostać anulowany według Scrum Guide 2020?", options: ["Gdy jedno zadanie okaże się trudne", "Gdy Deweloper idzie na urlop", "Gdy Cel Sprintu stanie się nieaktualny", "Gdy Daily trwa dłużej niż 15 minut"], correct: 2, exp: "Jedynym wskazanym powodem jest dezaktualizacja Celu Sprintu." },
+  { id: 'EXT_14', lec: 'EXT', q: "Czego nie wolno robić w trakcie Sprintu według Scrum Guide 2020?", options: ["Doprecyzowywać zakresu z Product Ownerem", "Wprowadzać zmian zagrażających Celowi Sprintu", "Porządkować Backlogu Produktu", "Aktualizować Backlogu Sprintu"], correct: 1, exp: "Zakres można doprecyzować, ale nie wolno zagrażać Celowi ani obniżać jakości." },
+  { id: 'EXT_15', lec: 'EXT', q: "Co dzieje się z elementem, który nie spełnia Definicji Ukończenia?", options: ["Wraca do Backlogu Produktu i nie jest wydawany", "Jest wydawany i poprawiany później", "Jest pokazywany na Przeglądzie jako ukończony", "Automatycznie zmienia Definicję Ukończenia"], correct: 0, exp: "Niespełniający DoD element nie wchodzi do Przyrostu." },
+  { id: 'EXT_16', lec: 'EXT', q: "Kim jest Product Owner według Scrum Guide 2020?", options: ["Jedną osobą, a nie komitetem", "Komitetem interesariuszy", "Zespołem wszystkich Deweloperów", "Rolą pełnioną rotacyjnie na Daily"], correct: 0, exp: "PO to jedna osoba." },
+];
+  </script>
+
+  <!-- ======================== LOGIKA APLIKACJI ======================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      const STORE_KEY = 'scrum_sprinty_sim_v1';
+      const QMAP = Object.fromEntries(QUESTIONS.map(q => [q.id, q]));
+      const LEC_IDS = Object.keys(LECTURES);
+      const CORE_IDS = LEC_IDS.filter(id => id !== 'EXT'); // materiał z wykładów i Starfish
+      const LETTERS = ['A', 'B', 'C', 'D'];
+
+      const $ = (sel, root = document) => root.querySelector(sel);
+      const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+      const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+
+      function defaultStore() {
+        return {
+          theme: 'dark',
+          history: [],
+          masteredIds: [],
+          wrongIds: [],
+          flaggedIds: [],
+          lecStats: {},
+          activeSession: null,
+          starfishNotes: [
+            { id: 'sf_def_1', cat: 'start', text: 'Krótkie podsumowanie wniosków po każdej Retrospektywie' },
+            { id: 'sf_def_2', cat: 'continue', text: 'Wspólne omawianie kryteriów akceptacji przed Sprintem' }
+          ],
+          sprints: [
+            { id: 'sp1', name: 'Sprint 1', sp: 22 },
+            { id: 'sp2', name: 'Sprint 2', sp: 20 },
+            { id: 'sp3', name: 'Sprint 3', sp: 18 }
+          ]
+        };
+      }
+
+      let store = loadStore();
+      let selectedMode = 'exam';
+      let timerId = null;
+      let reviewFilter = 'all';
+      let sfFilter = 'all';
+      let pokerScale = 'fib';
+      let pokerSelectedIdx = 3;
+      let pokerHidden = false;
+
+      const POKER_SCALES = {
+        fib: [
+          { v: '1', s: 'SP' }, { v: '2', s: 'SP' }, { v: '3', s: 'SP' },
+          { v: '5', s: 'SP' }, { v: '8', s: 'SP' }, { v: '13', s: 'SP' },
+          { v: '21', s: 'SP' }, { v: '?', s: 'nie wiem' }, { v: '☕', s: 'przerwa' }
+        ],
+        pow2: [
+          { v: '1', s: 'SP' }, { v: '2', s: 'SP' }, { v: '4', s: 'SP' },
+          { v: '8', s: 'SP' }, { v: '16', s: 'SP' }, { v: '32', s: 'SP' },
+          { v: '?', s: 'nie wiem' }
+        ],
+        tshirt: [
+          { v: 'XS', s: 'b. małe' }, { v: 'S', s: 'małe' }, { v: 'M', s: 'średnie' },
+          { v: 'L', s: 'duże' }, { v: 'XL', s: 'b. duże' }, { v: '?', s: 'nie wiem' }
+        ],
+        colors: [
+          { v: '🟢', s: 'Łatwe' }, { v: '🟡', s: 'Średnie' }, { v: '🔴', s: 'Trudne' },
+          { v: '?', s: 'nie wiem' }
+        ]
+      };
+
+      const SF_LABELS = {
+        start: { name: 'Start', cls: 'b-W5' },
+        stop: { name: 'Stop', cls: 'badge-err' },
+        continue: { name: 'Continue', cls: 'b-W4' },
+        more: { name: 'More of', cls: 'b-SF' },
+        less: { name: 'Less of', cls: 'b-W6' }
+      };
+
+      function loadStore() {
+        try {
+          const raw = localStorage.getItem(STORE_KEY);
+          if (!raw) return defaultStore();
+          return { ...defaultStore(), ...JSON.parse(raw) };
+        } catch {
+          return defaultStore();
+        }
+      }
+
+      function saveStore() {
+        try { localStorage.setItem(STORE_KEY, JSON.stringify(store)); } catch {}
+      }
+
+      function toast(msg, type = '') {
+        const el = document.createElement('div');
+        el.className = 'toast ' + type;
+        el.textContent = msg;
+        $('#toastWrap').appendChild(el);
+        setTimeout(() => el.remove(), 2600);
+      }
+
+      function shuffle(arr) {
+        const a = arr.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+      }
+
+      function formatTime(sec) {
+        const s = Math.max(0, Math.floor(sec));
+        const m = Math.floor(s / 60);
+        const r = s % 60;
+        return String(m).padStart(2, '0') + ':' + String(r).padStart(2, '0');
+      }
+
+      // =========================================================================
+      // MOTYW & ZAKŁADKI
+      // =========================================================================
+      function applyTheme(t) {
+        store.theme = t === 'light' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', store.theme);
+        $('#btnTheme').textContent = store.theme === 'dark' ? '🌙 Ciemny' : '☀️ Jasny';
+        const metaTheme = $('meta[name="theme-color"]');
+        if (metaTheme) metaTheme.setAttribute('content', store.theme === 'dark' ? '#0b1120' : '#f1f5f9');
+        saveStore();
+      }
+
+      function switchTab(name) {
+        $$('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
+        $$('.tab-panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + name));
+        updateMobileQuizBar(name);
+        if (name === 'stats') renderStats();
+        if (name === 'start') { refreshStartCounters(); renderResumeCard(); }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function updateMobileQuizBar(activeTab) {
+        const s = store.activeSession;
+        const show = activeTab === 'quiz' && s && !s.finished;
+        $('#mobileQuizBar').classList.toggle('visible', show);
+        document.body.classList.toggle('quiz-running', show);
+      }
+
+      // =========================================================================
+      // START / KONFIGURACJA
+      // =========================================================================
+      function renderLectureCheckboxes() {
+        $('#lectureGrid').innerHTML = LEC_IDS.map(id => {
+          const lec = LECTURES[id];
+          const count = QUESTIONS.filter(q => q.lec === id).length;
+          return `
+            <label class="lec-item">
+              <input type="checkbox" class="lec-chk" value="${id}" ${id === 'EXT' ? '' : 'checked'} />
+              <div>
+                <div class="lec-item-title"><span class="badge b-${id}">${id}</span> ${esc(lec.short)}</div>
+                <div class="lec-item-meta">${esc(lec.date)} · <strong>${count} pytań</strong></div>
+              </div>
+            </label>
+          `;
+        }).join('');
+        $$('.lec-chk').forEach(chk => chk.addEventListener('change', updateConfigBounds));
+      }
+
+      function getSelectedLecs() {
+        return $$('.lec-chk:checked').map(c => c.value);
+      }
+
+      function setSelectedLecs(ids) {
+        $$('.lec-chk').forEach(c => { c.checked = ids.includes(c.value); });
+        updateConfigBounds();
+      }
+
+      function setMode(mode) {
+        selectedMode = mode;
+        $$('.mode-opt').forEach(b => b.classList.toggle('active', b.dataset.mode === mode));
+        updateConfigBounds();
+      }
+
+      function updateConfigBounds() {
+        const lecs = getSelectedLecs();
+        const avail = QUESTIONS.filter(q => lecs.includes(q.lec)).length;
+        $('#lblMaxAvail').textContent = String(avail);
+        const inp = $('#inpCount');
+        const rng = $('#rngCount');
+        rng.max = Math.max(1, avail);
+        inp.max = Math.max(1, avail);
+        if (avail > 0) {
+          let val = parseInt(inp.value, 10) || avail;
+          if (val > avail) val = avail;
+          if (val < 1) val = 1;
+          inp.value = String(val);
+          rng.value = String(val);
+        } else {
+          inp.value = '0';
+          rng.value = '0';
+        }
+        const mins = Math.max(0, parseInt($('#inpMinutes').value, 10) || 0);
+        const thr = $('#selThreshold').value;
+        $('#configSummary').textContent = avail
+          ? `Wybrano: ${inp.value} pytań · Tryb: ${selectedMode === 'exam' ? 'Egzamin' : 'Nauka'} · Czas: ${mins > 0 ? mins + ' min' : 'bez limitu'} · Próg: ${thr}%`
+          : 'Zaznacz przynajmniej jeden moduł.';
+        $('#btnStartQuiz').disabled = avail === 0;
+      }
+
+      function refreshStartCounters() {
+        const total = QUESTIONS.length;
+        const w4sfCount = QUESTIONS.filter(q => q.lec === 'W4' || q.lec === 'SF').length;
+        const w5w6Count = QUESTIONS.filter(q => q.lec === 'W5' || q.lec === 'W6').length;
+        const wrongSet = new Set([...store.wrongIds, ...store.flaggedIds].filter(id => QMAP[id]));
+
+        $('#headerSub').textContent = `Agile i Scrum (W1–W6, Starfish) · ${total} pytań`;
+        $('#heroTotalQ').textContent = String(total);
+        $('#heroMastered').textContent = String(store.masteredIds.filter(id => QMAP[id]).length);
+        $('#heroWrong').textContent = String(wrongSet.size);
+
+        $('#presetFullBtn').textContent = `Wszystkie z wykładów (${QUESTIONS.filter(q => CORE_IDS.includes(q.lec)).length})`;
+        $('#presetW1W3Btn').textContent = `W1 + W2 + W3 (${QUESTIONS.filter(q => ['W1', 'W2', 'W3'].includes(q.lec)).length})`;
+        $('#presetW4SfBtn').textContent = `W4 + Starfish (${w4sfCount})`;
+        $('#presetW5W6Btn').textContent = `W5 + W6 (${w5w6Count})`;
+        $('#presetWrongBtn').textContent = `Powtórka błędnych / oflagowanych (${wrongSet.size})`;
+        $('#presetWrongBtn').disabled = wrongSet.size === 0;
+      }
+
+      function renderResumeCard() {
+        const s = store.activeSession;
+        if (!s || s.finished) {
+          $('#resumeCard').style.display = 'none';
+          return;
+        }
+        const ans = s.items.filter(it => it.selected !== null).length;
+        $('#resumeCard').style.display = 'flex';
+        $('#resumeMeta').textContent = `Tryb: ${s.mode === 'exam' ? 'Egzamin' : 'Nauka'} · Postęp: ${ans} / ${s.items.length} odpowiedzi · Pozostało: ${s.timeLimitSec > 0 ? formatTime(s.remainingSec) : 'bez limitu'}`;
+      }
+
+      // =========================================================================
+      // SESJA QUIZU / EGZAMINU
+      // =========================================================================
+      function startSession(questionIds, modeOverride) {
+        const mode = modeOverride || selectedMode;
+        const shuffleQ = $('#chkShuffleQ').checked;
+        const shuffleOpt = $('#chkShuffleOpt').checked;
+        const mins = Math.max(0, parseInt($('#inpMinutes').value, 10) || 0);
+        const timeLimitSec = mode === 'exam' ? mins * 60 : 0;
+        const threshold = parseInt($('#selThreshold').value, 10) || 60;
+
+        const orderedIds = shuffleQ ? shuffle(questionIds) : questionIds.slice();
+        const items = orderedIds.map(id => {
+          const order = shuffleOpt ? shuffle([0, 1, 2, 3]) : [0, 1, 2, 3];
+          return { id, order, selected: null, checked: false, flagged: store.flaggedIds.includes(id) };
+        });
+
+        store.activeSession = {
+          startedAt: new Date().toISOString(),
+          mode,
+          threshold,
+          showExpLearn: $('#chkShowExpLearn').checked,
+          timeLimitSec,
+          remainingSec: timeLimitSec,
+          elapsedSec: 0,
+          paused: false,
+          finished: false,
+          current: 0,
+          lectures: [...new Set(orderedIds.map(id => QMAP[id].lec))],
+          items
+        };
+        saveStore();
+        switchTab('quiz');
+        renderQuiz();
+        startTimer();
+      }
+
+      function stopTimer() {
+        if (timerId) { clearInterval(timerId); timerId = null; }
+      }
+
+      function startTimer() {
+        stopTimer();
+        timerId = setInterval(() => {
+          const s = store.activeSession;
+          if (!s || s.finished || s.paused) return;
+          s.elapsedSec += 1;
+          if (s.timeLimitSec > 0) {
+            s.remainingSec = Math.max(0, s.remainingSec - 1);
+            updateTimerUI();
+            if (s.remainingSec <= 0) {
+              finishSession(true);
+              return;
+            }
+          }
+          if (s.elapsedSec % 5 === 0) saveStore();
+        }, 1000);
+      }
+
+      function updateTimerUI() {
+        const s = store.activeSession;
+        if (!s) return;
+        const el = $('#qTimer');
+        if (s.timeLimitSec > 0) {
+          el.textContent = formatTime(s.remainingSec);
+          el.classList.toggle('low', s.remainingSec <= 300);
+        } else {
+          el.textContent = '⏱ ' + formatTime(s.elapsedSec);
+          el.classList.remove('low');
+        }
+      }
+
+      function renderQuiz() {
+        const s = store.activeSession;
+        if (!s) {
+          $('#quizEmpty').style.display = 'block';
+          $('#quizActive').style.display = 'none';
+          $('#quizSummary').style.display = 'none';
+          updateMobileQuizBar('quiz');
+          return;
+        }
+        if (s.finished) {
+          $('#quizEmpty').style.display = 'none';
+          $('#quizActive').style.display = 'none';
+          $('#quizSummary').style.display = 'block';
+          renderSummary();
+          updateMobileQuizBar('quiz');
+          return;
+        }
+
+        $('#quizEmpty').style.display = 'none';
+        $('#quizSummary').style.display = 'none';
+        $('#quizActive').style.display = 'block';
+        updateMobileQuizBar('quiz');
+
+        const item = s.items[s.current];
+        const q = QMAP[item.id];
+        const answeredCount = s.items.filter(it => it.selected !== null).length;
+
+        $('#qCounter').textContent = `${s.current + 1} / ${s.items.length}`;
+        $('#qLecBadge').textContent = q.lec;
+        $('#qLecBadge').className = `badge b-${q.lec}`;
+        $('#qModeBadge').textContent = s.mode === 'exam' ? 'Egzamin' : 'Nauka';
+        $('#qIdBadge').textContent = q.id;
+        $('#qAnsweredInfo').textContent = `Odpowiedziano: ${answeredCount} / ${s.items.length}`;
+        $('#qText').textContent = q.q;
+        $('#quizProgress').style.width = `${Math.round((answeredCount / s.items.length) * 100)}%`;
+        $('#btnPause').textContent = s.paused ? '▶ Wznów' : '⏸ Pauza';
+        $('#btnFlag').classList.toggle('btn-warn', item.flagged);
+        $('#mFlag').classList.toggle('btn-warn', item.flagged);
+        updateTimerUI();
+
+        const showChecked = s.mode === 'learn' && item.selected !== null;
+        $('#qOptions').innerHTML = item.order.map((origIdx, dispIdx) => {
+          const isSel = item.selected === origIdx;
+          const isCorr = origIdx === q.correct;
+          let cls = 'option-btn';
+          let keyContent = LETTERS[dispIdx];
+          if (showChecked) {
+            if (isCorr) {
+              cls += ' correct';
+              keyContent = '✓';
+            } else if (isSel && !isCorr) {
+              cls += ' wrong';
+              keyContent = '✕';
+            }
+          } else if (isSel) {
+            cls += ' selected';
+          }
+          return `
+            <button class="${cls}" data-orig="${origIdx}">
+              <span class="opt-key">${keyContent}</span>
+              <span>${esc(q.options[origIdx])}</span>
+            </button>
+          `;
+        }).join('');
+
+        $$('#qOptions .option-btn').forEach(btn => {
+          btn.addEventListener('click', () => selectAnswer(parseInt(btn.dataset.orig, 10)));
+        });
+
+        const expBox = $('#qExplain');
+        if (showChecked && s.showExpLearn) {
+          const ok = item.selected === q.correct;
+          expBox.style.display = 'block';
+          expBox.className = 'explain-box ' + (ok ? 'ok' : 'err');
+          expBox.innerHTML = `<strong>${ok ? '✓ Poprawna odpowiedź!' : '✕ Błędna odpowiedź.'}</strong> ${esc(q.exp)}`;
+        } else {
+          expBox.style.display = 'none';
+        }
+
+        $('#btnPrev').disabled = s.current === 0;
+        $('#mPrev').disabled = s.current === 0;
+        $('#btnNext').textContent = s.current === s.items.length - 1 ? 'Zakończ ✓' : 'Następne →';
+        $('#mNext').textContent = s.current === s.items.length - 1 ? 'Zakończ ✓' : 'Nast. →';
+
+        renderQGrid();
+      }
+
+      function renderQGrid() {
+        const s = store.activeSession;
+        const answeredCount = s.items.filter(it => it.selected !== null).length;
+        $('#qGridCount').textContent = `${answeredCount}/${s.items.length}`;
+        $('#qGrid').innerHTML = s.items.map((it, idx) => {
+          let cls = 'qgrid-btn';
+          if (idx === s.current) cls += ' current';
+          if (it.flagged) cls += ' flagged';
+          if (s.mode === 'learn' && it.selected !== null) {
+            cls += it.selected === QMAP[it.id].correct ? ' correct' : ' wrong';
+          } else if (it.selected !== null) {
+            cls += ' answered';
+          }
+          return `<button class="${cls}" data-idx="${idx}">${idx + 1}</button>`;
+        }).join('');
+        $$('#qGrid .qgrid-btn').forEach(b => {
+          b.addEventListener('click', () => {
+            s.current = parseInt(b.dataset.idx, 10);
+            saveStore();
+            renderQuiz();
+          });
+        });
+      }
+
+      function selectAnswer(origIdx) {
+        const s = store.activeSession;
+        if (!s || s.finished) return;
+        const item = s.items[s.current];
+        if (s.mode === 'learn' && item.checked) return;
+        item.selected = origIdx;
+        if (s.mode === 'learn') {
+          item.checked = true;
+          updateQuestionStat(QMAP[item.id], origIdx === QMAP[item.id].correct);
+        }
+        saveStore();
+        renderQuiz();
+      }
+
+      function toggleFlag() {
+        const s = store.activeSession;
+        if (!s || s.finished) return;
+        const item = s.items[s.current];
+        item.flagged = !item.flagged;
+        if (item.flagged) {
+          if (!store.flaggedIds.includes(item.id)) store.flaggedIds.push(item.id);
+        } else {
+          store.flaggedIds = store.flaggedIds.filter(id => id !== item.id);
+        }
+        saveStore();
+        renderQuiz();
+      }
+
+      function updateQuestionStat(q, ok) {
+        if (!store.lecStats[q.lec]) store.lecStats[q.lec] = { ok: 0, total: 0 };
+        store.lecStats[q.lec].total += 1;
+        if (ok) {
+          store.lecStats[q.lec].ok += 1;
+          if (!store.masteredIds.includes(q.id)) store.masteredIds.push(q.id);
+          store.wrongIds = store.wrongIds.filter(id => id !== q.id);
+        } else {
+          store.masteredIds = store.masteredIds.filter(id => id !== q.id);
+          if (!store.wrongIds.includes(q.id)) store.wrongIds.push(q.id);
+        }
+      }
+
+      function finishSession(auto = false) {
+        const s = store.activeSession;
+        if (!s || s.finished) return;
+        stopTimer();
+        s.finished = true;
+        s.paused = false;
+
+        let okCount = 0;
+        s.items.forEach(it => {
+          const q = QMAP[it.id];
+          const ok = it.selected === q.correct;
+          if (ok) okCount++;
+          if (s.mode === 'exam' || !it.checked) {
+            updateQuestionStat(q, ok);
+          }
+        });
+
+        const pct = Math.round((okCount / s.items.length) * 100);
+        store.history.unshift({
+          id: 'h_' + Date.now(),
+          date: new Date().toLocaleString('pl-PL', { dateStyle: 'short', timeStyle: 'short' }),
+          mode: s.mode,
+          scope: s.lectures.join(', '),
+          ok: okCount,
+          total: s.items.length,
+          pct,
+          threshold: s.threshold,
+          elapsedSec: s.elapsedSec
+        });
+        saveStore();
+        if (auto) toast('Czas minął! Egzamin został automatycznie zakończony.', 'err');
+        renderQuiz();
+      }
+
+      function renderSummary() {
+        const s = store.activeSession;
+        if (!s) return;
+        const okCount = s.items.filter(it => it.selected === QMAP[it.id].correct).length;
+        const wrongCount = s.items.filter(it => it.selected !== null && it.selected !== QMAP[it.id].correct).length;
+        const unansCount = s.items.filter(it => it.selected === null).length;
+        const pct = Math.round((okCount / s.items.length) * 100);
+        const passed = pct >= s.threshold;
+
+        const badge = $('#sumStatusBadge');
+        badge.textContent = passed ? '✓ ZDANY' : '✕ NIEZDANY';
+        badge.className = 'badge ' + (passed ? 'badge-ok' : 'badge-err');
+        $('#sumHeadline').textContent = `Wynik: ${okCount} / ${s.items.length} (${pct}%)`;
+        $('#sumMeta').textContent = `Próg zaliczenia: ${s.threshold}% · Tryb: ${s.mode === 'exam' ? 'Egzamin' : 'Nauka'} · Czas: ${formatTime(s.elapsedSec)}`;
+
+        $('#sumKpis').innerHTML = `
+          <div class="kpi-card"><div class="kpi-val" style="color:var(--ok);">${okCount}</div><div class="kpi-lbl">Poprawne</div></div>
+          <div class="kpi-card"><div class="kpi-val" style="color:var(--err);">${wrongCount}</div><div class="kpi-lbl">Błędne</div></div>
+          <div class="kpi-card"><div class="kpi-val" style="color:var(--warn);">${unansCount}</div><div class="kpi-lbl">Nieodpowiedziane</div></div>
+          <div class="kpi-card"><div class="kpi-val">${formatTime(s.elapsedSec)}</div><div class="kpi-lbl">Czas pracy</div></div>
+        `;
+
+        $('#sumBars').innerHTML = s.lectures.map(lid => {
+          const list = s.items.filter(it => QMAP[it.id].lec === lid);
+          const ok = list.filter(it => it.selected === QMAP[it.id].correct).length;
+          const p = Math.round((ok / list.length) * 100);
+          return `
+            <div class="bar-row">
+              <div class="bar-head"><span><strong>${lid}</strong> — ${esc(LECTURES[lid].short)}</span><span class="mono">${ok}/${list.length} (${p}%)</span></div>
+              <div class="bar-track"><div class="bar-fill" style="width:${p}%; background:${LECTURES[lid].color};"></div></div>
+            </div>
+          `;
+        }).join('');
+
+        renderReviewList();
+      }
+
+      function renderReviewList() {
+        const s = store.activeSession;
+        if (!s) return;
+        const filtered = s.items.filter(it => {
+          const ok = it.selected === QMAP[it.id].correct;
+          if (reviewFilter === 'wrong') return it.selected !== null && !ok;
+          if (reviewFilter === 'unanswered') return it.selected === null;
+          if (reviewFilter === 'flagged') return it.flagged;
+          return true;
+        });
+
+        if (!filtered.length) {
+          $('#reviewList').innerHTML = '<div class="muted" style="padding:12px 0;">Brak pytań pasujących do wybranego filtra.</div>';
+          return;
+        }
+
+        $('#reviewList').innerHTML = filtered.map(it => {
+          const q = QMAP[it.id];
+          const ok = it.selected === q.correct;
+          const unans = it.selected === null;
+          const cls = ok ? 'ok' : (unans ? 'unanswered' : 'err');
+          const status = ok ? '<span class="badge badge-ok">✓ Poprawna</span>' : (unans ? '<span class="badge badge-warn">! Brak odpowiedzi</span>' : '<span class="badge badge-err">✕ Błędna</span>');
+          const userAns = unans ? '(nie wybrano)' : q.options[it.selected];
+          return `
+            <div class="review-item ${cls}">
+              <div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+                <span class="badge b-${q.lec}">${q.lec} · ${q.id}</span>
+                ${status}
+              </div>
+              <div style="font-weight:700; margin:6px 0;">${esc(q.q)}</div>
+              <div style="font-size:0.86rem;">Twoja odpowiedź: <strong style="color:${ok ? 'var(--ok)' : (unans ? 'var(--warn)' : 'var(--err)')};">${esc(userAns)}</strong></div>
+              ${!ok ? `<div style="font-size:0.86rem; color:var(--ok);">Poprawna odpowiedź: <strong>${esc(q.options[q.correct])}</strong></div>` : ''}
+              <div class="muted" style="font-size:0.83rem; margin-top:5px;">💡 ${esc(q.exp)}</div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // =========================================================================
+      // STATYSTYKI
+      // =========================================================================
+      function renderStats() {
+        const hist = store.history;
+        const attempts = hist.length;
+        const best = attempts ? Math.max(...hist.map(h => h.pct)) : 0;
+        const avg = attempts ? Math.round(hist.reduce((a, h) => a + h.pct, 0) / attempts) : 0;
+        const mastered = store.masteredIds.filter(id => QMAP[id]).length;
+        const wfCount = new Set([...store.wrongIds, ...store.flaggedIds].filter(id => QMAP[id])).size;
+
+        $('#statsKpis').innerHTML = `
+          <div class="kpi-card"><div class="kpi-val">${attempts}</div><div class="kpi-lbl">Liczba podejść</div></div>
+          <div class="kpi-card"><div class="kpi-val" style="color:var(--ok);">${best}%</div><div class="kpi-lbl">Najlepszy wynik</div></div>
+          <div class="kpi-card"><div class="kpi-val" style="color:var(--accent);">${avg}%</div><div class="kpi-lbl">Średni wynik</div></div>
+          <div class="kpi-card"><div class="kpi-val">${mastered} / ${QUESTIONS.length}</div><div class="kpi-lbl">Opanowane pytania</div></div>
+          <div class="kpi-card"><div class="kpi-val" style="color:var(--warn);">${wfCount}</div><div class="kpi-lbl">Błędne / oflagowane</div></div>
+        `;
+
+        // Wykres SVG per moduł
+        const bars = LEC_IDS.map((lid, i) => {
+          const st = store.lecStats[lid] || { ok: 0, total: 0 };
+          const pct = st.total ? Math.round((st.ok / st.total) * 100) : 0;
+          const x = 30 + i * 90;
+          const h = Math.round((pct / 100) * 115);
+          const y = 135 - h;
+          return `
+            <rect x="${x}" y="20" width="62" height="115" rx="8" fill="rgba(148,163,184,0.12)"/>
+            <rect x="${x}" y="${y}" width="62" height="${h}" rx="8" fill="${LECTURES[lid].color}"/>
+            <text x="${x + 31}" y="${Math.max(14, y - 6)}" text-anchor="middle" fill="#f1f5f9" font-size="12" font-weight="700">${pct}%</text>
+            <text x="${x + 31}" y="154" text-anchor="middle" fill="#cbd5e1" font-size="12" font-weight="700">${lid}</text>
+            <text x="${x + 31}" y="169" text-anchor="middle" fill="#94a3b8" font-size="10">${st.ok}/${st.total}</text>
+          `;
+        }).join('');
+
+        $('#statsSvgWrap').innerHTML = `
+          <svg viewBox="0 0 740 182" width="100%" style="min-width:600px; display:block;" role="img" aria-label="Skuteczność per moduł">
+            <line x1="20" y1="135" x2="720" y2="135" stroke="#334155" stroke-width="1"/>
+            ${bars}
+          </svg>
+        `;
+
+        if (!hist.length) {
+          $('#historyBody').innerHTML = '<tr><td colspan="8" class="muted" style="text-align:center; padding:18px;">Brak zapisanych podejść. Rozpocznij pierwszy quiz!</td></tr>';
+          return;
+        }
+        $('#historyBody').innerHTML = hist.map(h => `
+          <tr>
+            <td>${esc(h.date)}</td>
+            <td>${h.mode === 'exam' ? 'Egzamin' : 'Nauka'}</td>
+            <td><span class="mono">${esc(h.scope)}</span></td>
+            <td class="mono">${h.ok}/${h.total}</td>
+            <td class="mono" style="color:${h.pct >= h.threshold ? 'var(--ok)' : 'var(--err)'}; font-weight:700;">${h.pct}%</td>
+            <td class="mono">${h.threshold}%</td>
+            <td class="mono">${formatTime(h.elapsedSec)}</td>
+            <td><button class="btn btn-sm btn-danger" data-delh="${esc(h.id)}">Usuń</button></td>
+          </tr>
+        `).join('');
+
+        $$('#historyBody [data-delh]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            store.history = store.history.filter(x => x.id !== btn.dataset.delh);
+            saveStore();
+            renderStats();
+          });
+        });
+      }
+
+      // =========================================================================
+      // STARFISH NOTES
+      // =========================================================================
+      function renderStarfishNotes() {
+        const list = store.starfishNotes.filter(n => sfFilter === 'all' || n.cat === sfFilter);
+        if (!list.length) {
+          $('#sfNotes').innerHTML = '<div class="muted" style="font-size:0.82rem;">Brak karteczek w tej kategorii.</div>';
+          return;
+        }
+        $('#sfNotes').innerHTML = list.map(n => {
+          const meta = SF_LABELS[n.cat] || SF_LABELS.start;
+          return `
+            <div class="sf-note">
+              <div>
+                <span class="badge ${meta.cls}" style="margin-bottom:4px;">${meta.name}</span>
+                <div>${esc(n.text)}</div>
+              </div>
+              <button class="btn btn-sm" data-delsf="${esc(n.id)}" title="Usuń">✕</button>
+            </div>
+          `;
+        }).join('');
+        $$('#sfNotes [data-delsf]').forEach(b => {
+          b.addEventListener('click', () => {
+            store.starfishNotes = store.starfishNotes.filter(x => x.id !== b.dataset.delsf);
+            saveStore();
+            renderStarfishNotes();
+          });
+        });
+      }
+
+      // =========================================================================
+      // PLANNING POKER
+      // =========================================================================
+      function renderPoker() {
+        const cards = POKER_SCALES[pokerScale];
+        if (pokerSelectedIdx >= cards.length) pokerSelectedIdx = 0;
+        $('#pokerDeck').innerHTML = cards.map((c, idx) => `
+          <button class="poker-card ${idx === pokerSelectedIdx ? 'active' : ''}" data-pidx="${idx}">
+            <span class="pv">${esc(c.v)}</span>
+            <span class="ps">${esc(c.s)}</span>
+          </button>
+        `).join('');
+        $$('#pokerDeck .poker-card').forEach(b => {
+          b.addEventListener('click', () => {
+            pokerSelectedIdx = parseInt(b.dataset.pidx, 10);
+            renderPoker();
+          });
+        });
+
+        const sel = cards[pokerSelectedIdx];
+        const big = $('#pokerBig');
+        big.classList.toggle('hidden', pokerHidden);
+        if (pokerHidden) {
+          $('#pokerBigVal').textContent = '🂠';
+          $('#pokerBigSub').textContent = 'Ukryta';
+          $('#btnPokerMask').textContent = 'Odkryj kartę';
+        } else {
+          $('#pokerBigVal').textContent = sel.v;
+          $('#pokerBigSub').textContent = sel.s;
+          $('#btnPokerMask').textContent = 'Ukryj kartę';
+        }
+      }
+
+      // =========================================================================
+      // KALKULATOR VELOCITY
+      // =========================================================================
+      function renderVelocity() {
+        const sps = store.sprints;
+        $('#sprintRows').innerHTML = sps.map((sp, i) => `
+          <div class="sprint-row">
+            <input class="input" data-spname="${i}" value="${esc(sp.name)}" />
+            <input class="input mono" type="number" min="0" data-spval="${i}" value="${sp.sp}" />
+            <button class="btn btn-sm btn-danger" data-spdel="${i}" ${sps.length <= 1 ? 'disabled' : ''}>✕</button>
+          </div>
+        `).join('');
+
+        $$('[data-spname]').forEach(inp => {
+          inp.addEventListener('input', () => {
+            sps[parseInt(inp.dataset.spname, 10)].name = inp.value;
+            saveStore();
+            updateVelocitySummary();
+          });
+        });
+        $$('[data-spval]').forEach(inp => {
+          inp.addEventListener('input', () => {
+            sps[parseInt(inp.dataset.spval, 10)].sp = Math.max(0, parseFloat(inp.value) || 0);
+            saveStore();
+            updateVelocitySummary();
+          });
+        });
+        $$('[data-spdel]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            sps.splice(parseInt(btn.dataset.spdel, 10), 1);
+            saveStore();
+            renderVelocity();
+          });
+        });
+        updateVelocitySummary();
+      }
+
+      function updateVelocitySummary() {
+        const vals = store.sprints.map(s => Number(s.sp) || 0);
+        const avg = vals.length ? (vals.reduce((a, b) => a + b, 0) / vals.length) : 0;
+        const min = vals.length ? Math.min(...vals) : 0;
+        const max = vals.length ? Math.max(...vals) : 0;
+        const rec = Math.floor(avg);
+
+        $('#velocityKpis').innerHTML = `
+          <div class="kpi-card"><div class="kpi-val" style="color:var(--accent);">${avg.toFixed(1)} SP</div><div class="kpi-lbl">Średnie Velocity</div></div>
+          <div class="kpi-card"><div class="kpi-val" style="color:var(--ok);">~${rec} SP</div><div class="kpi-lbl">Sugerowana pojemność</div></div>
+          <div class="kpi-card"><div class="kpi-val">${min} SP</div><div class="kpi-lbl">Minimum</div></div>
+          <div class="kpi-card"><div class="kpi-val">${max} SP</div><div class="kpi-lbl">Maksimum</div></div>
+        `;
+
+        const peak = Math.max(1, max, avg);
+        const barW = Math.min(58, Math.floor(260 / Math.max(1, store.sprints.length)));
+        const gap = 14;
+        const w = Math.max(300, store.sprints.length * (barW + gap) + 40);
+        const avgY = 122 - Math.round((avg / peak) * 98);
+        const rects = store.sprints.map((sp, i) => {
+          const x = 24 + i * (barW + gap);
+          const h = Math.round(((Number(sp.sp) || 0) / peak) * 98);
+          const y = 122 - h;
+          return `
+            <rect x="${x}" y="${y}" width="${barW}" height="${h}" rx="6" fill="#38bdf8"/>
+            <text x="${x + barW / 2}" y="${Math.max(14, y - 5)}" text-anchor="middle" fill="#f1f5f9" font-size="10" font-weight="700">${sp.sp}</text>
+            <text x="${x + barW / 2}" y="138" text-anchor="middle" fill="#94a3b8" font-size="9.5">${esc(sp.name.slice(0, 8))}</text>
+          `;
+        }).join('');
+
+        $('#velocitySvgWrap').innerHTML = `
+          <svg viewBox="0 0 ${w} 150" width="100%" style="display:block;">
+            <line x1="16" y1="122" x2="${w - 16}" y2="122" stroke="#334155" stroke-width="1"/>
+            <line x1="16" y1="${avgY}" x2="${w - 16}" y2="${avgY}" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="4 4"/>
+            ${rects}
+            <text x="${w - 18}" y="${Math.max(12, avgY - 4)}" text-anchor="end" fill="#fbbf24" font-size="9.5" font-weight="700">śr. ${avg.toFixed(1)}</text>
+          </svg>
+        `;
+      }
+
+      // =========================================================================
+      // INICJALIZACJA I EVENTY
+      // =========================================================================
+      function bindEvents() {
+        $('#btnTheme').addEventListener('click', () => applyTheme(store.theme === 'dark' ? 'light' : 'dark'));
+
+        $('#btnGhModal').addEventListener('click', () => $('#ghModal').classList.add('open'));
+        $('#btnCloseGhModal').addEventListener('click', () => $('#ghModal').classList.remove('open'));
+        $('#ghModal').addEventListener('click', e => { if (e.target.id === 'ghModal') $('#ghModal').classList.remove('open'); });
+
+        $$('.tab-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+        $('#btnGoStart').addEventListener('click', () => switchTab('start'));
+
+        $$('#modeSwitch .mode-opt').forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
+
+        $('#inpCount').addEventListener('input', () => { $('#rngCount').value = $('#inpCount').value; updateConfigBounds(); });
+        $('#rngCount').addEventListener('input', () => { $('#inpCount').value = $('#rngCount').value; updateConfigBounds(); });
+        $('#inpMinutes').addEventListener('input', updateConfigBounds);
+        $('#selThreshold').addEventListener('change', updateConfigBounds);
+
+        // Presety
+        $$('#presetPills [data-preset]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const p = btn.dataset.preset;
+            if (p === 'full') {
+              setSelectedLecs(CORE_IDS);
+              setMode('exam');
+              $('#inpMinutes').value = '90';
+              $('#inpCount').value = String(QUESTIONS.filter(q => CORE_IDS.includes(q.lec)).length);
+              $('#selThreshold').value = '60';
+              toast('Ustawiono: wszystkie pytania z wykładów (90 min).');
+            } else if (p === 'exam50') {
+              setSelectedLecs(CORE_IDS);
+              setMode('exam');
+              $('#inpMinutes').value = '90';
+              $('#inpCount').value = '50';
+              toast('Ustawiono: Egzamin 50 pytań (90 min).');
+            } else if (p === 'quick20') {
+              setSelectedLecs(CORE_IDS);
+              setMode('exam');
+              $('#inpMinutes').value = '25';
+              $('#inpCount').value = '20';
+              toast('Ustawiono: Szybki Sprint 20 pytań.');
+            } else if (p === 'w1w3') {
+              setSelectedLecs(['W1', 'W2', 'W3']);
+              setMode('learn');
+              $('#inpCount').value = String(QUESTIONS.filter(q => ['W1', 'W2', 'W3'].includes(q.lec)).length);
+              toast('Ustawiono: W1 + W2 + W3 (tryb Nauki).');
+            } else if (p === 'w4sf') {
+              setSelectedLecs(['W4', 'SF']);
+              setMode('learn');
+              $('#inpCount').value = String(QUESTIONS.filter(q => q.lec === 'W4' || q.lec === 'SF').length);
+              toast('Ustawiono: W4 + Starfish (tryb Nauki).');
+            } else if (p === 'w5w6') {
+              setSelectedLecs(['W5', 'W6']);
+              setMode('learn');
+              $('#inpCount').value = String(QUESTIONS.filter(q => q.lec === 'W5' || q.lec === 'W6').length);
+              toast('Ustawiono: W5 + W6 (tryb Nauki).');
+            } else if (p === 'wrong') {
+              const ids = [...new Set([...store.wrongIds, ...store.flaggedIds].filter(id => QMAP[id]))];
+              if (!ids.length) { toast('Brak błędnych lub oflagowanych pytań!', 'ok'); return; }
+              startSession(ids, 'learn');
+            }
+            updateConfigBounds();
+          });
+        });
+
+        $('#btnStartQuiz').addEventListener('click', () => {
+          const lecs = getSelectedLecs();
+          const pool = QUESTIONS.filter(q => lecs.includes(q.lec)).map(q => q.id);
+          if (!pool.length) return;
+          const cnt = Math.min(pool.length, Math.max(1, parseInt($('#inpCount').value, 10) || pool.length));
+          const chosen = $('#chkShuffleQ').checked ? shuffle(pool).slice(0, cnt) : pool.slice(0, cnt);
+          startSession(chosen);
+        });
+
+        $('#btnResumeSession').addEventListener('click', () => {
+          if (!store.activeSession || store.activeSession.finished) return;
+          switchTab('quiz');
+          renderQuiz();
+          startTimer();
+        });
+        $('#btnDiscardSession').addEventListener('click', () => {
+          stopTimer();
+          store.activeSession = null;
+          saveStore();
+          renderResumeCard();
+          toast('Odrzucono niedokończoną sesję.');
+        });
+
+        const goPrev = () => {
+          const s = store.activeSession;
+          if (!s || s.current <= 0) return;
+          s.current -= 1;
+          saveStore();
+          renderQuiz();
+        };
+        const goNext = () => {
+          const s = store.activeSession;
+          if (!s) return;
+          if (s.current >= s.items.length - 1) { finishSession(false); return; }
+          s.current += 1;
+          saveStore();
+          renderQuiz();
+        };
+
+        $('#btnPrev').addEventListener('click', goPrev);
+        $('#mPrev').addEventListener('click', goPrev);
+        $('#btnNext').addEventListener('click', goNext);
+        $('#mNext').addEventListener('click', goNext);
+        $('#btnFlag').addEventListener('click', toggleFlag);
+        $('#mFlag').addEventListener('click', toggleFlag);
+        $('#btnFinishQuiz').addEventListener('click', () => finishSession(false));
+        $('#btnPause').addEventListener('click', () => {
+          const s = store.activeSession;
+          if (!s) return;
+          s.paused = !s.paused;
+          saveStore();
+          renderQuiz();
+        });
+        $('#btnToggleGridMobile').addEventListener('click', () => {
+          const card = $('#qGridCard');
+          card.style.display = card.style.display === 'none' ? 'block' : 'none';
+        });
+
+        // Podsumowanie
+        $$('#reviewFilters [data-rfilter]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            reviewFilter = btn.dataset.rfilter;
+            $$('#reviewFilters [data-rfilter]').forEach(b => b.classList.toggle('btn-primary', b === btn));
+            renderReviewList();
+          });
+        });
+        $('#btnRetryWrongSum').addEventListener('click', () => {
+          const s = store.activeSession;
+          if (!s) return;
+          const ids = [...new Set(s.items.filter(it => it.selected !== QMAP[it.id].correct || it.flagged).map(it => it.id))];
+          if (!ids.length) { toast('Wszystkie pytania są poprawne — świetny wynik!', 'ok'); return; }
+          startSession(ids, 'learn');
+        });
+        $('#btnNewSessionSum').addEventListener('click', () => {
+          store.activeSession = null;
+          saveStore();
+          switchTab('start');
+        });
+
+        // Skróty klawiaturowe
+        document.addEventListener('keydown', e => {
+          const tag = (e.target && e.target.tagName) || '';
+          if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+          const s = store.activeSession;
+          if (!s || s.finished || !$('#tab-quiz').classList.contains('active')) return;
+          const key = e.key.toLowerCase();
+          if (key === 'arrowleft') { e.preventDefault(); goPrev(); }
+          else if (key === 'arrowright') { e.preventDefault(); goNext(); }
+          else if (key === 'f') { e.preventDefault(); toggleFlag(); }
+          else if (['1', '2', '3', '4', 'a', 'b', 'c', 'd'].includes(key)) {
+            const idxMap = { '1': 0, '2': 1, '3': 2, '4': 3, a: 0, b: 1, c: 2, d: 3 };
+            const dispIdx = idxMap[key];
+            const origIdx = s.items[s.current].order[dispIdx];
+            if (origIdx !== undefined) selectAnswer(origIdx);
+          }
+        });
+
+        // Eksport / Import / Reset
+        $('#btnExportJson').addEventListener('click', () => {
+          const blob = new Blob([JSON.stringify(store, null, 2)], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'scrum-sprinty-backup.json';
+          a.click();
+          URL.revokeObjectURL(url);
+          toast('Wyeksportowano backup JSON.', 'ok');
+        });
+        $('#inpImportJson').addEventListener('change', e => {
+          const file = e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            try {
+              const parsed = JSON.parse(String(reader.result));
+              store = { ...defaultStore(), ...parsed };
+              saveStore();
+              applyTheme(store.theme);
+              refreshStartCounters();
+              renderStats();
+              renderStarfishNotes();
+              renderVelocity();
+              toast('Zaimportowano dane z pliku JSON!', 'ok');
+            } catch {
+              toast('Błąd formatu pliku JSON.', 'err');
+            }
+          };
+          reader.readAsText(file);
+        });
+        $('#btnResetStats').addEventListener('click', () => {
+          const theme = store.theme;
+          store = defaultStore();
+          store.theme = theme;
+          saveStore();
+          refreshStartCounters();
+          renderStats();
+          renderStarfishNotes();
+          renderVelocity();
+          renderResumeCard();
+          toast('Zresetowano statystyki i historię.', 'ok');
+        });
+
+        // Starfish
+        $('#btnSfAdd').addEventListener('click', () => {
+          const txt = $('#sfInput').value.trim();
+          if (!txt) return;
+          store.starfishNotes.unshift({ id: 'sf_' + Date.now(), cat: $('#sfCat').value, text: txt });
+          $('#sfInput').value = '';
+          saveStore();
+          renderStarfishNotes();
+        });
+        $$('#sfFilters [data-sff]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            sfFilter = btn.dataset.sff;
+            $$('#sfFilters [data-sff]').forEach(b => b.classList.toggle('btn-primary', b === btn));
+            renderStarfishNotes();
+          });
+        });
+
+        // Planning Poker
+        $$('#pokerControls [data-scale]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            pokerScale = btn.dataset.scale;
+            pokerSelectedIdx = 0;
+            $$('#pokerControls [data-scale]').forEach(b => b.classList.toggle('btn-primary', b === btn));
+            renderPoker();
+          });
+        });
+        const toggleMask = () => { pokerHidden = !pokerHidden; renderPoker(); };
+        $('#btnPokerMask').addEventListener('click', toggleMask);
+        $('#pokerBig').addEventListener('click', toggleMask);
+
+        // Velocity
+        $('#btnAddSprint').addEventListener('click', () => {
+          store.sprints.push({ id: 'sp_' + Date.now(), name: `Sprint ${store.sprints.length + 1}`, sp: 20 });
+          saveStore();
+          renderVelocity();
+        });
+      }
+
+      function init() {
+        applyTheme(store.theme);
+        renderLectureCheckboxes();
+        refreshStartCounters();
+        updateConfigBounds();
+        renderResumeCard();
+        renderStarfishNotes();
+        renderPoker();
+        renderVelocity();
+        bindEvents();
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>
